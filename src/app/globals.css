@@ -1,15 +1,14 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@layer base {
-  :root {
-    --vr-navy: #061D43;
-    --vr-royal: #0D3970;
-    --vr-accent: #F9CB05;
-    --vr-silver: #C0C5CC;
-    --vr-light: #F5F7FA;
-    --vr-dark: #04122B;
-    --vr-border: #E2E8F0;
-  }
+:root {
+  --vr-navy: #061D43;
+  --vr-royal: #0D3970;
+  --vr-accent: #F9CB05;
+  --vr-silver: #C0C5CC;
+  --vr-light: #F5F7FA;
+  --vr-dark: #04122B;
 }
 
 html {
@@ -19,6 +18,6 @@ html {
 body {
   color: #1e293b;
   background-color: #F5F7FA;
-  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   overflow-x: hidden;
 }
