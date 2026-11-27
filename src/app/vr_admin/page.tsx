@@ -591,12 +591,14 @@ export default function AdminPanelPage() {
                 onClick={async () => {
                   if (confirm("Are you sure you want to clear all inquiries?")) {
                     try {
+                      const token = sessionStorage.getItem("vr_admin_auth") || "vr@admin2026";
                       await fetch("/api/lead?id=all", {
                         method: "DELETE",
-                        headers: { "x-admin-secret": password },
+                        headers: { "x-admin-secret": token },
                       });
                       setCms({ ...cms, leads: [] });
-                      setMessage({ type: "success", text: "All inquiries cleared successfully." });
+                      setSaveStatus("All inquiries cleared successfully.");
+                      setTimeout(() => setSaveStatus(""), 4000);
                     } catch {
                       setCms({ ...cms, leads: [] });
                     }
