@@ -29,6 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
+      <head>
+        <link rel="stylesheet" href="/custom-styles.css" />
+      </head>
       <body className="min-h-screen flex flex-col bg-[#F5F7FA] text-slate-800 antialiased font-sans selection:bg-amber-400 selection:text-slate-950">
         <Navbar />
         <main className="flex-grow">{children}</main>
