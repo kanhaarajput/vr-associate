@@ -71,6 +71,7 @@ export async function POST(req: Request) {
       message: "Consultation enquiry received! Our compliance team will reach out promptly.",
       lead: newLead,
       syncedWithDb: dbResult.success,
+      dbError: dbResult.error || null,
     });
   } catch (error) {
     return NextResponse.json(
