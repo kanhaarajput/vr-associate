@@ -2,10 +2,11 @@
 // Uses environment variables with robust fallback keys to ensure Vercel runtime always connects
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://pdchrjueriyxuoolffxa.supabase.co";
+// Publishable key is safe in public code and guarantees Vercel serverless has access even if env vars weren't applied during build
 const SUPABASE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "";
+  "sb_publishable_mlebwNq-s-u4h--b4xHSQg_EN4EvGoq";
 
 export interface EnquiryRecord {
   id?: string;
