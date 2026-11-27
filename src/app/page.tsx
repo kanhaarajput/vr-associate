@@ -160,9 +160,9 @@ export default function HomePage() {
             {/* Right Column: Hero Visual with VR Associates Logo Emblem */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-md bg-[#0F172A] p-7 rounded-3xl border border-slate-700/80 shadow-2xl hover:border-amber-400 hover:shadow-amber-400/20 hover:-translate-y-1 transition-all duration-300 group">
-                
+
                 {/* Visual Emblem Centerpiece with click-to-preview and hover animation */}
-                <div 
+                <div
                   onClick={() => setLogoModalOpen(true)}
                   className="flex flex-col items-center text-center pb-6 border-b border-slate-800 cursor-pointer"
                   title="Click to view full VR emblem"
@@ -362,58 +362,73 @@ export default function HomePage() {
               <div
                 key={s.id}
                 id={s.id}
-                className="bg-white hover:bg-gradient-to-b hover:from-[#061D43] hover:to-[#04122B] rounded-2xl p-6 border-2 border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-2xl hover:shadow-amber-400/25 hover:-translate-y-2.5 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
+                className="bg-white hover:bg-[#061D43] rounded-2xl p-6 border-2 border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-2xl hover:shadow-amber-400/30 hover:-translate-y-2.5 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
               >
-                {/* Subtle animated top highlight accent bar */}
-                <div className="absolute top-0 left-0 right-0 h-1.5 bg-transparent group-hover:bg-gradient-to-r group-hover:from-amber-400 group-hover:via-yellow-300 group-hover:to-amber-500 transition-all duration-300" />
+                {/* Glowing top accent stripe */}
+                <div className="absolute top-0 left-0 right-0 h-1.5 bg-slate-200 group-hover:bg-gradient-to-r group-hover:from-amber-400 group-hover:via-yellow-300 group-hover:to-amber-500 transition-all duration-300" />
 
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 group-hover:bg-[#0D3970] group-hover:border-amber-400/50 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm">
-                    {getServiceIcon(s.icon)}
+                  {/* Icon Box */}
+                  <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/60 flex items-center justify-center mb-5 group-hover:bg-amber-400 group-hover:border-amber-300 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm">
+                    <div className="group-hover:brightness-0 group-hover:invert-0 transition-all">
+                      {getServiceIcon(s.icon)}
+                    </div>
                   </div>
 
-                  <span className="text-[11px] font-bold text-amber-600 group-hover:text-amber-400 uppercase tracking-wider block mb-1 transition-colors">
+                  {/* Category Badge */}
+                  <span className="text-[11px] font-black text-amber-600 group-hover:text-amber-400 uppercase tracking-widest block mb-1.5 transition-colors">
                     {s.category}
                   </span>
 
-                  <h3 className="text-xl font-bold text-[#061D43] group-hover:text-amber-300 transition-colors duration-200">
+                  {/* Service Title */}
+                  <h3 className="text-xl font-black text-[#061D43] group-hover:text-white transition-colors duration-200 leading-snug">
                     {s.title}
                   </h3>
 
-                  <p className="text-slate-500 group-hover:text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed transition-colors duration-200">
+                  {/* Short Description */}
+                  <p className="text-slate-600 group-hover:text-slate-200 text-xs sm:text-sm mt-2.5 leading-relaxed transition-colors duration-200 font-medium">
                     {s.shortDesc}
                   </p>
 
-                  <div className="my-5 border-t border-slate-100 group-hover:border-slate-800 transition-colors"></div>
+                  <div className="my-5 border-t border-slate-100 group-hover:border-slate-700/80 transition-colors"></div>
 
-                  <ul className="space-y-2 text-xs text-slate-700 group-hover:text-slate-200 transition-colors">
+                  {/* Feature Checklist Points */}
+                  <ul className="space-y-2.5 text-xs text-slate-700 group-hover:text-white transition-colors font-medium">
                     {s.points.map((p, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-amber-500 font-black shrink-0">✓</span>
+                      <li key={i} className="flex items-start gap-2.5">
+                        <span className="text-amber-500 group-hover:text-amber-400 font-black text-sm shrink-0 leading-none mt-0.5">
+                          ✓
+                        </span>
                         <span className="leading-tight">{p}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-6 mt-4 border-t border-slate-100 group-hover:border-slate-800/80 transition-colors">
+                {/* Card CTA Action */}
+                <div className="pt-6 mt-4 border-t border-slate-100 group-hover:border-slate-700/80 transition-colors">
                   <a
                     href="#contact"
-                    className="w-full py-2.5 px-3 rounded-xl bg-slate-50 group-hover:bg-amber-400 text-slate-700 group-hover:text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-all duration-200 shadow-sm group-hover:shadow-md"
+                    className="w-full py-3 px-4 rounded-xl bg-slate-50 group-hover:bg-amber-400 text-slate-800 group-hover:text-[#04122B] font-extrabold text-xs flex items-center justify-center gap-2 transition-all duration-300 shadow-sm group-hover:shadow-lg group-hover:shadow-amber-400/30"
                   >
                     <span>Inquire for {s.title}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </a>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Under Service Banner */}
-          <div className="mt-14 bg-gradient-to-r from-[#061D43] to-[#0D3970] rounded-2xl p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-2 text-center md:text-left">
-              <h3 className="text-xl font-bold">Need assistance with a customized statutory filing?</h3>
-              <p className="text-sm text-slate-300">
+          {/* Under Service Banner with solid high-contrast dark background */}
+          <div className="mt-14 bg-[#061D43] border-2 border-slate-700 rounded-3xl p-8 sm:p-10 text-white shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+            <div className="space-y-2 text-center md:text-left z-10">
+              <span className="text-[11px] font-black text-amber-400 uppercase tracking-widest block">
+                Expert Guidance
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Need assistance with a customized statutory filing?
+              </h3>
+              <p className="text-sm text-slate-200 max-w-xl font-medium">
                 Our advisors will review your business configuration and formulate an exact compliance roadmap.
               </p>
             </div>
@@ -421,9 +436,9 @@ export default function HomePage() {
               href={`https://wa.me/${COMPANY_DETAILS.phones[0].whatsapp}?text=Hello%20VR%20Associates,%20I%20need%20assistance%20with%20custom%20compliance.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm flex items-center gap-2 shrink-0 shadow-lg transition-all"
+              className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-7 py-4 rounded-xl text-sm flex items-center gap-2.5 shrink-0 shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5 transition-all z-10"
             >
-              <MessageSquare className="w-4 h-4 text-slate-950" />
+              <MessageSquare className="w-5 h-5 text-slate-950" />
               <span>Chat With an Advisor</span>
             </a>
           </div>
@@ -718,11 +733,11 @@ export default function HomePage() {
 
       {/* Modal for full logo preview when clicked */}
       {logoModalOpen && (
-        <div 
+        <div
           onClick={() => setLogoModalOpen(false)}
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer"
         >
-          <div 
+          <div
             onClick={(e) => e.stopPropagation()}
             className="bg-[#0F172A] border-2 border-amber-400 p-6 rounded-3xl max-w-sm w-full text-center relative shadow-2xl"
           >
