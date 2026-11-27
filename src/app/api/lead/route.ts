@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { readCMSData, saveCMSData } from "@/lib/cmsStore";
+import { readCMSDataLocal, saveCMSDataLocal } from "@/lib/cmsStore";
+import { insertEnquiry } from "@/lib/db";
 
 export async function POST(req: Request) {
   try {
@@ -13,21 +14,45 @@ export async function POST(req: Request) {
       );
     }
 
-    const currentCMS = readCMSData();
     const newLead = {
       id: `lead-${Date.now()}`,
-      name,
-      phone,
-      email: email || "Not provided",
-      service: service || "General Compliance",
-      message: message || "No custom message",
+      name: String(name).trim(),
+      phone: String(phone).trim(),
+      email: email ? String(email).trim() : "Not provided",
+      service: service ? String(service).trim() : "General Compliance",
+      message: message ? String(message).trim() : "No custom message",
       createdAt: new Date().toISOString(),
     };
 
-    currentCMS.leads = [newLead, ...(currentCMS.leads || [])];
-    saveCMSData(currentCMS);
+    // 1. Insert into Supabase 'enquiries' table
+    const dbResult = await insertEnquiry({
+      name: newLead.name,
+      phone: newLead.phone,
+      email: newLead.email,
+      service: newLead.service,
+      message: newLead.message,
+      status: "new",
+    });
 
-    return NextResponse.json({ success: true, message: "Lead submitted successfully", lead: newLead });
+    if (!dbResult.success) {
+      console.warn("Supabase lead insertion note (fallback to local cache):", dbResult.error);
+    }
+
+    // 2. Also save to local CMS data file as reliable redundancy
+    try {
+      const currentCMS = readCMSDataLocal();
+      currentCMS.leads = [newLead, ...(currentCMS.leads || [])];
+      saveCMSDataLocal(currentCMS);
+    } catch (fileErr) {
+      console.warn("Local cache save note:", fileErr);
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: "Consultation enquiry received! Our compliance team will reach out promptly.",
+      lead: newLead,
+      syncedWithDb: dbResult.success,
+    });
   } catch (error) {
     return NextResponse.json(
       { success: false, error: "Failed to submit lead" },

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { readCMSData, saveCMSData } from "@/lib/cmsStore";
+import { fetchCMSData, persistCMSData } from "@/lib/cmsStore";
 
 export async function GET() {
   try {
-    const data = readCMSData();
+    const data = await fetchCMSData();
     return NextResponse.json({ success: true, data });
   } catch (error) {
     return NextResponse.json(
@@ -18,8 +18,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { password, data } = body;
 
-    // Secure simple admin passphrase (configurable or default)
-    const adminSecret = process.env.VR_ADMIN_SECRET || "vr@admin2026";
+    const adminSecret = process.env.VR_ADMIN_SECRET || process.env.ADMIN_PASSWORD || "vr@admin2026";
 
     if (password !== adminSecret) {
       return NextResponse.json(
@@ -35,7 +34,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const saved = saveCMSData(data);
+    const saved = await persistCMSData(data);
     if (!saved) {
       return NextResponse.json(
         { success: false, error: "Failed to persist CMS modifications" },
@@ -43,7 +42,7 @@ export async function POST(req: Request) {
       );
     }
 
-    return NextResponse.json({ success: true, message: "CMS updated successfully", data });
+    return NextResponse.json({ success: true, message: "CMS updated and synced successfully", data });
   } catch (error) {
     return NextResponse.json(
       { success: false, error: "Server processing exception" },
