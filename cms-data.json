@@ -175,15 +175,5 @@
       "desc": "Regular monthly payroll reconciliations, periodic returns, and compliance health checks."
     }
   ],
-  "leads": [
-    {
-      "id": "lead-1",
-      "name": "Rohit Sharma",
-      "phone": "9876543210",
-      "email": "rohit@enterprise.in",
-      "service": "EPFO (PF) Services",
-      "message": "Need assistance with monthly ECR and establishment PF registration.",
-      "createdAt": "2026-11-27T18:56:20.767Z"
-    }
-  ]
+  "leads": []
 }

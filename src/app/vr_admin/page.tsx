@@ -588,12 +588,21 @@ export default function AdminPanelPage() {
                 <p className="text-xs text-slate-500">Live consultation submissions from the website contact forms</p>
               </div>
               <button
-                onClick={() => {
-                  if (confirm("Are you sure you want to clear older inquiries?")) {
-                    setCms({ ...cms, leads: [] });
+                onClick={async () => {
+                  if (confirm("Are you sure you want to clear all inquiries?")) {
+                    try {
+                      await fetch("/api/lead?id=all", {
+                        method: "DELETE",
+                        headers: { "x-admin-secret": password },
+                      });
+                      setCms({ ...cms, leads: [] });
+                      setMessage({ type: "success", text: "All inquiries cleared successfully." });
+                    } catch {
+                      setCms({ ...cms, leads: [] });
+                    }
                   }
                 }}
-                className="text-xs text-rose-600 hover:text-rose-700 font-bold"
+                className="text-xs text-rose-600 hover:text-rose-700 font-bold px-3 py-1.5 rounded-lg border border-rose-200 hover:bg-rose-50"
               >
                 Clear All Inquiries
               </button>

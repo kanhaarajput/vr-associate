@@ -60,3 +60,30 @@ export async function POST(req: Request) {
     );
   }
 }
+
+// DELETE to clear all leads or single lead (Admin action)
+export async function DELETE(req: Request) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const leadId = searchParams.get("id");
+    const secret = req.headers.get("x-admin-secret");
+
+    const adminSecret = process.env.VR_ADMIN_SECRET || process.env.ADMIN_PASSWORD || "vr@admin2026";
+    if (secret !== adminSecret) {
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    }
+
+    const currentCMS = readCMSDataLocal();
+    if (leadId && leadId !== "all") {
+      currentCMS.leads = (currentCMS.leads || []).filter((l: any) => l.id !== leadId);
+    } else {
+      // Clear all
+      currentCMS.leads = [];
+    }
+    saveCMSDataLocal(currentCMS);
+
+    return NextResponse.json({ success: true, message: "Leads cleared successfully" });
+  } catch (err) {
+    return NextResponse.json({ success: false, error: "Failed to delete lead" }, { status: 500 });
+  }
+}
