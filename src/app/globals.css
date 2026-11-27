@@ -28,12 +28,15 @@ body {
     transform: translateY(0) scale(0.8) rotate(0deg);
     opacity: 0;
   }
+
   15% {
     opacity: 0.75;
   }
+
   85% {
     opacity: 0.65;
   }
+
   100% {
     transform: translateY(-900px) scale(1.15) rotate(360deg);
     opacity: 0;
@@ -44,11 +47,47 @@ body {
   animation: bubbleFloat infinite linear;
 }
 
+/* Card shimmer sweep effect on hover */
+@keyframes cardShimmer {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-20deg);
+  }
+}
+
+.card-shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(249, 203, 5, 0.15),
+    rgba(255, 255, 255, 0.25),
+    rgba(249, 203, 5, 0.15),
+    transparent
+  );
+  pointer-events: none;
+  opacity: 0;
+}
+
+.group:hover .card-shimmer {
+  opacity: 1;
+  animation: cardShimmer 1.2s ease-in-out infinite;
+}
+
 /* Subtle glow breathing effect */
 @keyframes glowPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     filter: drop-shadow(0 0 10px rgba(249, 203, 5, 0.4));
   }
+
   50% {
     filter: drop-shadow(0 0 25px rgba(249, 203, 5, 0.7));
   }

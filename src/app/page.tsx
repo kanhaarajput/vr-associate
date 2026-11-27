@@ -356,21 +356,24 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Service Cards Grid (8 Core Services with animated hover highlight & color shift) */}
+          {/* Service Cards Grid (8 Core Services with animated shimmer light & hover glow) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {SERVICES.map((s) => (
               <div
                 key={s.id}
                 id={s.id}
-                className="bg-white hover:bg-[#061D43] rounded-2xl p-6 border-2 border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-2xl hover:shadow-amber-400/30 hover:-translate-y-2.5 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
+                className="bg-white hover:bg-[#061D43] rounded-2xl p-6 border-2 border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-2xl hover:shadow-amber-400/35 hover:-translate-y-3 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
               >
+                {/* Dynamic light reflection sweep on hover */}
+                <div className="card-shimmer" />
+
                 {/* Glowing top accent stripe */}
                 <div className="absolute top-0 left-0 right-0 h-1.5 bg-slate-200 group-hover:bg-gradient-to-r group-hover:from-amber-400 group-hover:via-yellow-300 group-hover:to-amber-500 transition-all duration-300" />
 
-                <div>
-                  {/* Icon Box */}
-                  <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/60 flex items-center justify-center mb-5 group-hover:bg-amber-400 group-hover:border-amber-300 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm">
-                    <div className="group-hover:brightness-0 group-hover:invert-0 transition-all">
+                <div className="relative z-10">
+                  {/* Icon Box with 3D scale and gentle rotation */}
+                  <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/60 flex items-center justify-center mb-5 group-hover:bg-amber-400 group-hover:border-amber-300 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-sm">
+                    <div className="transition-all duration-300 group-hover:scale-105">
                       {getServiceIcon(s.icon)}
                     </div>
                   </div>
@@ -396,7 +399,7 @@ export default function HomePage() {
                   <ul className="space-y-2.5 text-xs text-slate-700 group-hover:text-white transition-colors font-medium">
                     {s.points.map((p, i) => (
                       <li key={i} className="flex items-start gap-2.5">
-                        <span className="text-amber-500 group-hover:text-amber-400 font-black text-sm shrink-0 leading-none mt-0.5">
+                        <span className="text-amber-500 group-hover:text-amber-400 font-black text-sm shrink-0 leading-none mt-0.5 group-hover:scale-125 transition-transform duration-200">
                           ✓
                         </span>
                         <span className="leading-tight">{p}</span>
@@ -405,14 +408,14 @@ export default function HomePage() {
                   </ul>
                 </div>
 
-                {/* Card CTA Action */}
-                <div className="pt-6 mt-4 border-t border-slate-100 group-hover:border-slate-700/80 transition-colors">
+                {/* Card CTA Action with interactive glow */}
+                <div className="pt-6 mt-4 border-t border-slate-100 group-hover:border-slate-700/80 transition-colors relative z-10">
                   <a
                     href="#contact"
-                    className="w-full py-3 px-4 rounded-xl bg-slate-50 group-hover:bg-amber-400 text-slate-800 group-hover:text-[#04122B] font-extrabold text-xs flex items-center justify-center gap-2 transition-all duration-300 shadow-sm group-hover:shadow-lg group-hover:shadow-amber-400/30"
+                    className="w-full py-3 px-4 rounded-xl bg-slate-50 group-hover:bg-amber-400 text-slate-800 group-hover:text-[#04122B] font-extrabold text-xs flex items-center justify-center gap-2 transition-all duration-300 shadow-sm group-hover:shadow-lg group-hover:shadow-amber-400/40"
                   >
                     <span>Inquire for {s.title}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
                   </a>
                 </div>
               </div>
