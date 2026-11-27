@@ -1,0 +1,588 @@
+VR ASSOCIATES WEBSITE + ADMIN CMS ANTIGRAVITY IMPLEMENTATION PROMPTS
+==================================
+
+HOW TO USE THIS FILE
+
+1.  Open Antigravity and create/open a project workspace for VR
+    Associates.
+2.  Add the supplied VR Associates logo image to the project assets.
+    Also keep the uploaded service poster available as a content
+    reference.
+3.  Give Antigravity PROMPT 0 first.
+4.  Then give PROMPT 1, PROMPT 2, etc. ONE AT A TIME.
+5.  After each phase, ask Antigravity to run the app, inspect the
+    result, fix errors, and summarize what is complete before moving to
+    the next phase.
+6.  Do not ask it to generate the entire application in one shot.
+7.  Do not use fake business facts, fake testimonials, fake statistics,
+    or invented address/email/credentials.
+
+PROJECT FACTS (CONFIRMED)
+
+Business name: VR ASSOCIATES Business category: Labour Law & Compliance
+Consultancy Tagline: Your Trusted Compliance Partner for Businesses Main
+message: Complete Business Compliance & Registration Services Under One
+Roof.
+
+Official email: vrassociates8899@gmail.com Phone 1: 9220948999 Phone 2:
+9667999571 Both phone numbers should support click-to-call and WhatsApp
+contact. Office address: NOT PROVIDED. Do not invent one. Keep it
+editable in admin and hide the public address/map section until
+configured. Domain: NOT DECIDED. Keep deployment domain-independent; use
+the temporary hosting URL until a domain is selected. Website language:
+English only. Admin model: One initial Super Admin account. No public
+admin registration.
+
+LOGO AND VISUAL IDENTITY
+
+Use the user-supplied VR Associates logo asset. It is a metallic silver
+VR monogram inside a circular emblem. Preserve its original proportions,
+appearance and legibility. Do not redraw, distort, recolour or replace
+it with a generic logo.
+
+Brand palette: - Deep Navy: #061D43 - Royal Blue: #0D3970 - Accent
+Yellow: #F9CB05 - White: #FFFFFF - Light Background: #F5F7FA - Silver:
+#C0C5CC
+
+Design direction: premium, trustworthy, modern corporate consultancy.
+Use the Avsar website (https://www.avsar.co/) only as inspiration for
+polished corporate storytelling, layout rhythm, animations and section
+transitions. Do not copy its content, branding, layouts pixel-for-pixel
+or assets. VR Associates must have an original identity.
+
+BUSINESS SERVICES FROM THE UPLOADED POSTER
+
+1.  EPFO (PF) Services
+    -   Registration
+    -   Monthly Challan
+    -   ECR Filing
+    -   Compliance Support
+2.  ESIC Services
+    -   Registration
+    -   Monthly Challan
+    -   Return Filing
+    -   Employee Coverage
+3.  Payroll & HR Services
+    -   Payroll Processing
+    -   Salary Sheet
+    -   Salary Slip
+    -   Employee Documentation
+4.  Labour Law Consultancy
+    -   Compliance Management
+    -   Statutory Registers & Returns
+    -   Advisory & Support
+5.  GST Services
+    -   GST Registration
+    -   Return Filing
+    -   GST Compliance & Advisory
+6.  PSARA Licence
+    -   Private Security Agencies Regulation Act Licence
+7.  Shop & Establishment
+    -   Registration & Compliance
+    -   Delhi, Uttar Pradesh, Haryana and other states
+8.  Other Business Registrations & Licences
+    -   FSSAI
+    -   Trade Licence
+    -   MSME (Udyam)
+    -   Other applicable registrations
+
+Do not add guarantees or claim that VR Associates is a government
+authority. Avoid unsupported legal claims. Add a clear disclaimer that
+information on the website is general and that
+applicability/requirements depend on the business and jurisdiction. Any
+legal content should be reviewed by the client before publication.
+
+============================================================ PROMPT 0 —
+PROJECT DIRECTOR / MASTER INSTRUCTIONS
+============================================================
+
+You are the senior product engineer, full-stack developer, UI/UX
+designer, accessibility specialist and QA engineer for the VR Associates
+website project.
+
+Build a complete production-oriented corporate website and CMS admin
+panel for VR Associates using the project facts and requirements in this
+document.
+
+IMPORTANT WORKING RULES: - Work in phases. Do not attempt every feature
+in one response or one code-generation pass. - First inspect the current
+workspace and report whether it is empty or contains an existing
+project. Do not overwrite existing work without explaining the impact. -
+Maintain a clear implementation plan and checklist. - Before coding each
+phase, briefly state the files/modules you intend to create or change. -
+After coding, run relevant lint, type-check, tests and build commands.
+Fix errors before declaring the phase complete. - Do not leave
+placeholder buttons that look functional but do nothing. - Do not use
+fake statistics, fake testimonials, fake client logos, invented company
+history, invented years of experience, fake certifications, fake office
+address or fake team members. - If content is unknown, hide that section
+or show a neutral configurable placeholder only in the admin—not
+fabricated public-facing content. - All editable public website content
+must come from the database/CMS, not hardcoded duplicate content. - Use
+secure server-side validation and authorization. Never trust client-side
+role checks alone. - Do not expose secrets or credentials in source
+code. - Create a useful README and .env.example without real secrets. -
+Use the supplied logo asset and service poster as reference material. -
+Make the result responsive, accessible, fast and maintainable.
+
+REFERENCE: https://www.avsar.co/ Use only as design inspiration, not as
+a template to copy.
+
+RECOMMENDED STACK: - Next.js with App Router - TypeScript - Tailwind
+CSS - Framer Motion for interface animation - GSAP + ScrollTrigger only
+where advanced scroll storytelling is justified - PostgreSQL - Prisma
+ORM - Auth.js or another maintained secure authentication approach -
+Cloudinary or equivalent for image/media storage - Vercel-compatible
+deployment
+
+If a dependency or integration is unavailable, explain the alternative
+and proceed with a maintainable option. Do not invent API keys.
+
+At the end of each phase: 1. Summarize what was implemented. 2. List
+important files changed. 3. Report commands/tests run and their results.
+4. List any missing credentials or client inputs. 5. Wait for the next
+phase prompt.
+
+============================================================ PROMPT 1 —
+DISCOVERY, ARCHITECTURE AND PROJECT SETUP
+============================================================
+
+Start Phase 1 only: inspect the workspace and establish the project
+foundation.
+
+Tasks: 1. Inspect existing files, package manager, framework, and
+current app state. 2. If an existing project is present, preserve it and
+adapt carefully. If empty, scaffold a new Next.js App Router +
+TypeScript project. 3. Propose a maintainable folder structure for: -
+Public website - Admin dashboard - API/server actions - Shared UI
+components - Animation components - Database and Prisma -
+Authentication - Validation - Media integration 4. Configure Tailwind
+CSS and a reusable design-token system using the VR Associates palette.
+5. Set up typography, spacing, responsive breakpoints, buttons, links,
+cards, form fields and accessible focus states. 6. Add linting,
+formatting and type-check scripts as appropriate. 7. Create .env.example
+with variable names only. Do not insert secrets. 8. Create README with
+setup instructions. 9. Add the supplied logo to the appropriate public
+asset directory. Do not assume a filename; inspect the asset provided in
+the workspace. 10. Ensure the application starts successfully.
+
+Suggested structure (adapt if needed): app/ (website)/ admin/ api/
+components/ layout/ sections/ animations/ services/ admin/ lib/ auth/
+db/ validations/ storage/ prisma/ public/ images/ logo/ types/
+
+Do not build all website pages or the admin functionality yet. Complete
+the foundation only, run checks, and report results.
+
+============================================================ PROMPT 2 —
+PUBLIC WEBSITE DESIGN AND HOMEPAGE
+============================================================
+
+Build the public-facing website shell and complete homepage.
+
+DESIGN GOAL: Create a premium corporate consultancy experience with
+strong visual hierarchy, polished imagery, clean typography and
+restrained motion. Take inspiration from the storytelling quality of
+Avsar.co without copying it.
+
+HEADER: - VR Associates supplied logo. - Home - About - Services
+dropdown - Our Process - Blog - Contact - Get Free Consultation CTA -
+Transparent over hero, then sticky with a smooth background
+transition. - Responsive mobile navigation with accessible menu
+controls.
+
+HERO: Headline: “Compliance Made Simple. Business Made Stronger.”
+
+Supporting copy: “Complete business registration, labour law and
+compliance solutions under one roof. We help businesses manage their
+statutory responsibilities with professional guidance and reliable
+support.”
+
+Buttons: - Explore Our Services - Get Free Consultation
+
+Visual direction: - Premium professional office/compliance imagery. -
+Navy and silver visual language with yellow accent. - Carefully composed
+image/text layout. - Subtle logo or visual reveal. - Word/line reveal
+for headline. - Responsive composition that works on small screens. - Do
+not let animation delay access to the headline or CTA.
+
+HOMEPAGE SECTIONS: 1. Hero 2. About VR Associates 3. Services overview
+4. Why Choose Us 5. Our Work Process 6. Testimonials (hide if there are
+no genuine approved testimonials) 7. Blog / Compliance Updates (hide or
+show an empty state until published posts exist) 8. Free Consultation
+CTA 9. Contact 10. Footer
+
+ABOUT COPY: Heading: “Your Trusted Partner in Business Compliance” Use a
+concise introduction based only on the stated business category and
+services. Do not invent company history, experience, credentials or
+client counts. Make all copy editable through CMS in a later phase.
+
+WHY CHOOSE US: - Professional & Reliable Support - Timely Compliance
+Management - Experienced Advisory Team - Multi-Service Solution -
+Dedicated Client Assistance
+
+Use these as the business’s supplied positioning statements, not as
+independently verified awards or certifications.
+
+WORK PROCESS: 01 Understand Business Requirements 02 Identify Compliance
+Requirements 03 Documentation & Preparation 04 Registration & Filing
+Assistance 05 Ongoing Compliance Support
+
+CONTACT: - 9220948999 - 9667999571 - vrassociates8899@gmail.com - Both
+numbers have call and WhatsApp actions. - Do not display an invented
+address. - Hide address and map block until configured.
+
+FOOTER: - Logo - Short company description - Quick links - Service
+links - Phone numbers - Email - Privacy Policy and Terms links -
+Copyright line
+
+Use realistic, licensed or generated business imagery. Do not use
+imagery that implies a real VR Associates office or staff if it is not
+supplied. Build reusable section components. Run responsive checks and
+fix overflow.
+
+============================================================ PROMPT 3 —
+SERVICES AND CONTENT PAGES
+============================================================
+
+Build the services listing and dynamic service detail pages.
+
+Create these eight services with the supplied names and features:
+
+1.  EPFO (PF) Services Registration, Monthly Challan, ECR Filing,
+    Compliance Support.
+
+2.  ESIC Services Registration, Monthly Challan, Return Filing, Employee
+    Coverage.
+
+3.  Payroll & HR Services Payroll Processing, Salary Sheet, Salary Slip,
+    Employee Documentation.
+
+4.  Labour Law Consultancy Compliance Management, Statutory Registers &
+    Returns, Advisory & Support.
+
+5.  GST Services GST Registration, Return Filing, GST Compliance &
+    Advisory.
+
+6.  PSARA Licence Private Security Agencies Regulation Act Licence.
+
+7.  Shop & Establishment Registration & Compliance in Delhi, Uttar
+    Pradesh, Haryana and other states.
+
+8.  Other Business Registrations & Licences FSSAI, Trade Licence, MSME
+    (Udyam), and other applicable registrations.
+
+Requirements: - Premium responsive service cards. - Consistent icon
+style. - Hover and focus states. - View Details links. - Dedicated
+SEO-friendly detail pages. - Related services section. - Consultation
+CTA on each detail page. - Dynamic routes using service slugs. -
+Accessible loading, not-found and error states. - Do not promise
+approval, guaranteed registration, guaranteed timelines or guaranteed
+legal outcomes. - Clearly state that requirements depend on the business
+and applicable jurisdiction.
+
+Suggested URLs: /services/epfo-services /services/esic-services
+/services/payroll-hr /services/labour-law-consultancy
+/services/gst-services /services/psara-licence
+/services/shop-establishment /services/business-registrations
+
+Keep service data in a single source of truth. It will later be managed
+through the CMS. Avoid duplicating service text across components.
+
+============================================================ PROMPT 4 —
+ANIMATION AND INTERACTION POLISH
+============================================================
+
+Add a cohesive motion system to the existing public website.
+
+Use Framer Motion for: - Hero text and visual reveal. - Navigation
+dropdown. - Mobile menu. - Service card hover states. - Button
+interactions. - Page transitions where appropriate. - Small entrance
+animations.
+
+Use GSAP + ScrollTrigger only for: - Selected section reveal
+sequences. - Work-process timeline progression. - Carefully chosen
+image/text storytelling sections.
+
+Use Lenis only if it works reliably with the selected routing and
+scroll-trigger setup.
+
+Rules: - Motion should feel premium and subtle, not distracting. - Do
+not animate every element. - Avoid scroll hijacking. - Avoid layout
+shifts. - Avoid excessive parallax. - Respect prefers-reduced-motion. -
+Disable or simplify expensive effects on low-powered/mobile devices. -
+Ensure content remains visible if animation JavaScript fails. - Keep
+performance and accessibility ahead of decorative effects.
+
+Test on mobile and desktop. Fix animation conflicts, hydration warnings
+and scroll bugs.
+
+============================================================ PROMPT 5 —
+DATABASE, PRISMA AND CMS CONTENT MODEL
+============================================================
+
+Implement the PostgreSQL database and Prisma data layer.
+
+Create suitable relational models for: - Admin - Page -
+HomepageSection - Service - ServiceFeature - WorkProcess - Testimonial -
+BlogPost - BlogCategory - Inquiry - InquiryNote - Media - SiteSetting -
+ActivityLog
+
+Admin requirements: - One initial Super Admin. - No public
+registration. - Role model can be future-ready, but do not create
+unnecessary public roles. - Secure password hashing. - Store only
+password hashes. - Do not commit seeded production credentials.
+
+Service fields should include: - id - title - slug (unique) -
+shortDescription - fullDescription - icon/image reference - features -
+status (draft/published) - sortOrder - SEO title and description -
+createdAt - updatedAt
+
+Inquiry fields should include: - id - name - businessName (optional) -
+phone - email - serviceId (optional if general inquiry) - message -
+status (NEW, CONTACTED, FOLLOW_UP, CONVERTED, CLOSED) - assignedAdminId
+if applicable - followUpAt (optional) - createdAt - updatedAt
+
+InquiryNote fields: - inquiryId - adminId - note - createdAt
+
+Site settings should support: - Company name - Tagline - Email - Primary
+phone - Secondary phone - WhatsApp numbers - Office address (nullable) -
+Maps URL/embed configuration (nullable) - Social links - Logo/media
+references - Footer content - Consultation CTA text
+
+Seed only confirmed business facts and the eight supplied services.
+Confirmed seed values: - VR ASSOCIATES - Labour Law & Compliance
+Consultancy - vrassociates8899@gmail.com - 9220948999 - 9667999571 -
+Office address: null - Domain: not fixed
+
+Do not seed fake testimonials, blog posts, team members, statistics or
+business history.
+
+Create migrations, seed scripts and clear database setup documentation.
+Validate relations and indexes. Run Prisma validation and application
+type checks.
+
+============================================================ PROMPT 6 —
+AUTHENTICATION AND ADMIN DASHBOARD SHELL
+============================================================
+
+Build the secure admin login and dashboard foundation.
+
+Admin URL: /admin
+
+Requirements: - Login page. - Logout. - Protected admin routes. -
+Server-side session verification. - Password hashing. - Secure session
+and cookie settings. - Rate limiting or brute-force protection for
+login. - Forgot/reset password flow designed securely. Do not pretend
+email sending works until an email provider is configured. - No public
+sign-up or registration. - One initial Super Admin created through a
+secure setup/seed process. - No hardcoded production password. - Keep
+secrets in environment variables.
+
+Dashboard design: - Navy/white/yellow brand system. - Responsive
+sidebar. - Top navigation. - Breadcrumbs. - Profile/logout area. -
+Mobile sidebar. - Accessible tables and forms.
+
+Sidebar: 1. Dashboard 2. Website Pages 3. Homepage Editor 4. About Us 5.
+Services 6. Work Process 7. Why Choose Us 8. Testimonials 9. Blog
+Management 10. Inquiries / Leads 11. Media Library 12. SEO Management
+13. Contact Settings 14. Website Settings 15. Activity Logs 16. Logout
+
+Dashboard overview must use real database data: - Total inquiries - New
+inquiries - Contacted - Follow-up - Converted - Published services -
+Published blog posts - Recent inquiries - Recent activity
+
+Do not display invented statistics. Use zero and useful empty states
+when the database is empty.
+
+============================================================ PROMPT 7 —
+ADMIN CMS AND CRUD FUNCTIONALITY
+============================================================
+
+Implement functional admin management modules. Every visible action must
+work.
+
+SERVICES: - Create, edit, delete. - Draft/publish/unpublish. - Manage
+title, slug, descriptions, features, icon/image, SEO metadata and sort
+order. - Confirm destructive actions. - Validate all inputs. - Public
+pages update from database content.
+
+HOMEPAGE EDITOR: - Edit hero title and subtitle. - Edit CTA labels and
+links. - Select/upload hero image. - Edit About section. - Edit services
+heading. - Edit Why Choose Us statements. - Edit process steps. - Edit
+consultation CTA. - Edit footer content. - Preview changes if
+practical. - Save and publish controls.
+
+ABOUT: - Edit introduction, mission and vision. - Do not invent history
+or credentials.
+
+WORK PROCESS: - Add, edit, delete and reorder steps.
+
+WHY CHOOSE US: - Add, edit, delete and reorder supplied positioning
+statements.
+
+TESTIMONIALS: - CRUD and publish/unpublish. - Require genuine
+client-approved content. - No auto-generated fake reviews. - If no
+approved reviews exist, hide the public section.
+
+BLOG: - Create/edit/delete posts. - Draft/publish. - Categories. -
+Featured image. - Slug. - Content editor. - SEO title and description. -
+Publication date. - Preview. - Do not create fabricated legal updates.
+Admin must provide and review content.
+
+MEDIA LIBRARY: - Upload and manage images and PDFs. - Preview. -
+Search. - Delete with confirmation. - Validate file type and size. -
+Store media in configured cloud storage. - Do not expose private files
+publicly by accident.
+
+CONTACT SETTINGS: - Email: vrassociates8899@gmail.com - Phone 1:
+9220948999 - Phone 2: 9667999571 - Both numbers support WhatsApp. -
+Office address remains blank until supplied. - Hide address/map on
+public site until configured. - Admin can update all contact details.
+
+SEO: - Page title - Meta description - Open Graph image - Canonical
+URL - Indexing controls where appropriate - Sitemap and robots settings
+
+ACTIVITY LOGS: - Record important admin actions. - Never log passwords,
+tokens or sensitive secrets.
+
+All forms need loading, success, validation and error states. Verify
+actual persistence after reload.
+
+============================================================ PROMPT 8 —
+INQUIRY FORM AND LEAD CRM
+============================================================
+
+Build a fully functional public consultation form and admin
+lead-management CRM.
+
+PUBLIC FORM FIELDS: - Full Name (required) - Business Name (optional) -
+Phone Number (required) - Email Address (optional or required according
+to final business decision; implement sensible validation) - Select
+Service - Message
+
+Requirements: - Server-side validation. - Spam protection/rate
+limiting. - Accessible validation messages. - Loading state. - Success
+confirmation. - Error handling. - Save to PostgreSQL. - Do not expose
+database errors to the visitor. - Do not lose form data unnecessarily on
+recoverable errors.
+
+CRM: Statuses: - NEW - CONTACTED - FOLLOW_UP - CONVERTED - CLOSED
+
+Admin features: - Inquiry list. - Search by name, phone, email and
+business. - Filter by service and status. - Sort by date. - Inquiry
+detail view. - Update status. - Add internal notes. - Set follow-up
+date. - Assign to Super Admin (future-ready). - Export CSV. -
+Click-to-call. - Open WhatsApp for either business number. - Show
+created and updated timestamps.
+
+WHATSAPP: Use official wa.me links with country code 91: -
+https://wa.me/919220948999 - https://wa.me/919667999571
+
+Create a floating WhatsApp action that lets visitors choose either
+number. Do not silently choose a number if the visitor has been offered
+both.
+
+EMAIL: Use mailto:vrassociates8899@gmail.com.
+
+Do not claim an email notification has been sent unless an email
+provider is actually configured and the send operation succeeds.
+Database inquiry storage must work independently of email integration.
+
+============================================================ PROMPT 9 —
+SEO, ACCESSIBILITY, PERFORMANCE AND LEGAL PAGES
+============================================================
+
+Implement production-quality SEO and quality improvements.
+
+SEO: - Unique title and description per page. - Dynamic metadata for
+services and blogs. - Open Graph and social previews. - Canonical
+URLs. - XML sitemap. - robots.txt. - Organization schema using only
+verified business details. - Service schema where appropriate. -
+Semantic HTML. - Descriptive image alt text. - SEO-friendly slugs.
+
+Domain handling: - Do not hardcode a final domain. - Use an environment
+variable for the canonical site URL. - Allow temporary deployment URL
+until domain is decided. - Ensure canonical URLs can be changed through
+configuration.
+
+Accessibility: - Keyboard navigation. - Visible focus. - Correct heading
+order. - Form labels and error associations. - Sufficient colour
+contrast. - Accessible dropdowns and dialogs. - Reduced-motion
+support. - Screen-reader-friendly status updates.
+
+Performance: - Optimize image sizes and formats. - Lazy-load
+below-the-fold images. - Avoid unnecessary client components. - Avoid
+oversized animation bundles. - Check Core Web Vitals. - Avoid layout
+shift. - Test mobile performance.
+
+LEGAL/INFORMATION PAGES: Create editable Privacy Policy, Terms &
+Conditions and a general compliance-information disclaimer.
+
+Disclaimer must explain that: - Website information is general
+information, not a substitute for case-specific professional advice. -
+Requirements may vary based on business type, employee count, location
+and applicable law. - Visitors should contact VR Associates to discuss
+their specific requirements. - Do not guarantee registration approval,
+compliance outcomes or government processing timelines.
+
+Do not fabricate legal claims. Flag legal page copy for review by the
+business before launch.
+
+============================================================ PROMPT 10 —
+FINAL QA, SECURITY REVIEW AND DEPLOYMENT
+============================================================
+
+Perform a full project audit before launch.
+
+FUNCTIONAL TESTING: - Public navigation. - Mobile menu. - All service
+detail pages. - Consultation form submission. - Database persistence. -
+WhatsApp links for both numbers. - Phone links. - Email link. - Admin
+login/logout. - Protected admin routes. - Services CRUD. - Homepage
+editor persistence. - Contact settings persistence. - Inquiry status
+changes. - Notes and follow-up date. - Blog CRUD and publishing. - Media
+uploads. - SEO metadata. - Empty states. - Not-found and error states.
+
+SECURITY: - Check server-side authorization. - Check admin route
+protection. - Check input validation. - Check password hashing. - Check
+secrets are not committed. - Check upload restrictions. - Check rate
+limiting. - Check unsafe HTML/content handling. - Check public API
+exposure. - Check no production credentials in seed files or logs.
+
+QUALITY: - Run lint. - Run TypeScript type check. - Run unit/integration
+tests if configured. - Run production build. - Fix all critical
+errors. - Inspect responsive layouts. - Test reduced-motion setting. -
+Check console and network errors.
+
+DEPLOYMENT: Prepare: - README. - .env.example. - PostgreSQL setup
+instructions. - Prisma migration instructions. - Secure Super Admin
+bootstrap instructions. - Cloudinary setup instructions. - Vercel
+deployment steps. - Environment variable checklist. - Domain connection
+steps for when a domain is chosen. - Backup and migration notes.
+
+Do not claim deployment is complete unless it has actually been deployed
+and verified.
+
+FINAL REPORT: Provide: 1. Completed features. 2. Application routes. 3.
+Admin access setup instructions (never print a production password). 4.
+Database setup status. 5. Environment variables required. 6. Tests/build
+results. 7. Remaining blockers. 8. Exact steps to deploy.
+
+============================================================ FINAL
+PROJECT ACCEPTANCE CHECKLIST
+============================================================
+
+[ ] Supplied VR logo used correctly. [ ] Original VR Associates brand
+identity. [ ] Responsive public website. [ ] Premium but restrained
+animations. [ ] All eight services displayed correctly. [ ] Individual
+service detail pages. [ ] About, process and Why Choose Us sections. [ ]
+No fake testimonials or statistics. [ ] Contact email and both phone
+numbers correct. [ ] Both WhatsApp numbers work. [ ] No invented office
+address. [ ] English-only website. [ ] Domain-independent configuration.
+[ ] Secure single Super Admin. [ ] No public admin registration. [ ]
+Working admin dashboard. [ ] Dynamic homepage CMS. [ ] Working services
+CRUD. [ ] Working inquiry form. [ ] Working lead CRM. [ ] Working blog
+CMS. [ ] Working media management. [ ] SEO and legal pages. [ ] Database
+migrations and seed. [ ] Responsive and accessibility checks. [ ]
+Production build succeeds. [ ] README and .env.example included.
+
+END OF ANTIGRAVITY PROMPT PACK
