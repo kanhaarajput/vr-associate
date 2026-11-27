@@ -60,6 +60,7 @@ export default function HomePage() {
     message: ""
   });
   const [submitted, setSubmitted] = useState(false);
+  const [logoModalOpen, setLogoModalOpen] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,7 +75,7 @@ export default function HomePage() {
       <section className="bg-[#061D43] text-white pt-12 pb-20 lg:pt-16 lg:pb-28 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            
+
             {/* Left Content Column */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               {/* Badge */}
@@ -154,11 +155,15 @@ export default function HomePage() {
 
             {/* Right Column: Hero Visual with VR Associates Logo Emblem */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-md bg-[#04122B] p-7 rounded-3xl border border-slate-700/80 shadow-2xl">
+              <div className="relative w-full max-w-md bg-[#04122B] p-7 rounded-3xl border border-slate-700/80 shadow-2xl hover:border-amber-400 hover:shadow-amber-400/20 hover:-translate-y-1 transition-all duration-300 group">
                 
-                {/* Visual Emblem Centerpiece */}
-                <div className="flex flex-col items-center text-center pb-6 border-b border-slate-800">
-                  <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-amber-400 shadow-2xl bg-black">
+                {/* Visual Emblem Centerpiece with click-to-preview and hover animation */}
+                <div 
+                  onClick={() => setLogoModalOpen(true)}
+                  className="flex flex-col items-center text-center pb-6 border-b border-slate-800 cursor-pointer"
+                  title="Click to view full VR emblem"
+                >
+                  <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-amber-400 shadow-2xl bg-black group-hover:scale-105 group-hover:border-amber-300 group-hover:shadow-amber-400/40 transition-all duration-300">
                     <Image
                       src="/assets/logo.jpg"
                       alt="VR Associates Metallic Emblem"
@@ -167,12 +172,15 @@ export default function HomePage() {
                       priority
                     />
                   </div>
-                  <h2 className="mt-4 text-2xl font-black tracking-wider text-white">
+                  <h2 className="mt-4 text-2xl font-black tracking-wider text-white group-hover:text-amber-400 transition-colors">
                     VR ASSOCIATES
                   </h2>
                   <p className="text-xs uppercase tracking-widest text-amber-400 font-bold mt-1">
                     Labour Law &amp; Compliance Consultancy
                   </p>
+                  <span className="text-[11px] text-slate-400 mt-2 bg-slate-800/80 px-3 py-0.5 rounded-full border border-slate-700 group-hover:text-amber-400 group-hover:border-amber-400/50 transition-all flex items-center gap-1">
+                    🔍 Click emblem to enlarge
+                  </span>
                 </div>
 
                 {/* Quick Service Highlights */}
@@ -183,22 +191,22 @@ export default function HomePage() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="p-3 bg-[#061D43] rounded-xl border border-slate-700/70 flex items-center gap-2">
+                    <a href="#epfo" className="p-3 bg-[#061D43] hover:bg-[#0D3970] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
                       <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       <span className="text-slate-200 font-medium">EPFO &amp; ESIC</span>
-                    </div>
-                    <div className="p-3 bg-[#061D43] rounded-xl border border-slate-700/70 flex items-center gap-2">
+                    </a>
+                    <a href="#payroll-hr" className="p-3 bg-[#061D43] hover:bg-[#0D3970] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
                       <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       <span className="text-slate-200 font-medium">Payroll &amp; HR</span>
-                    </div>
-                    <div className="p-3 bg-[#061D43] rounded-xl border border-slate-700/70 flex items-center gap-2">
+                    </a>
+                    <a href="#labour-law" className="p-3 bg-[#061D43] hover:bg-[#0D3970] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
                       <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       <span className="text-slate-200 font-medium">Labour Law</span>
-                    </div>
-                    <div className="p-3 bg-[#061D43] rounded-xl border border-slate-700/70 flex items-center gap-2">
+                    </a>
+                    <a href="#gst" className="p-3 bg-[#061D43] hover:bg-[#0D3970] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
                       <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       <span className="text-slate-200 font-medium">GST &amp; Licences</span>
-                    </div>
+                    </a>
                   </div>
                 </div>
 
@@ -227,7 +235,7 @@ export default function HomePage() {
       <section id="about" className="py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
+
             {/* Visual Column */}
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-slate-50 group">
@@ -331,7 +339,7 @@ export default function HomePage() {
       {/* ======================================================== */}
       <section id="services" className="py-24 bg-[#F5F7FA] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
             <span className="text-xs font-bold tracking-widest text-[#0D3970] uppercase bg-amber-400/20 px-3 py-1 rounded-full border border-amber-400/30">
               Core Capabilities
@@ -421,7 +429,7 @@ export default function HomePage() {
       {/* ======================================================== */}
       <section id="why-us" className="py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-2xl mx-auto space-y-4 mb-16">
             <span className="text-xs font-bold tracking-widest text-[#0D3970] uppercase bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
               Value Proposition
@@ -485,7 +493,7 @@ export default function HomePage() {
       {/* ======================================================== */}
       <section id="process" className="py-24 bg-[#061D43] text-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
             <span className="text-xs font-bold tracking-widest text-amber-400 uppercase bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
               Step-by-Step Execution
@@ -531,9 +539,9 @@ export default function HomePage() {
       {/* ======================================================== */}
       <section id="contact" className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            
+
             {/* Contact Details Column */}
             <div className="lg:col-span-5 space-y-8">
               <div>
@@ -550,7 +558,7 @@ export default function HomePage() {
 
               {/* Direct Touchpoints */}
               <div className="space-y-4">
-                
+
                 {/* Phone Call Card */}
                 <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-900 shrink-0">
@@ -740,6 +748,41 @@ export default function HomePage() {
 
         </div>
       </section>
+
+      {/* Modal for full logo preview when clicked */}
+      {logoModalOpen && (
+        <div 
+          onClick={() => setLogoModalOpen(false)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#04122B] border-2 border-amber-400 p-6 rounded-3xl max-w-sm w-full text-center relative shadow-2xl"
+          >
+            <button
+              onClick={() => setLogoModalOpen(false)}
+              className="absolute top-3 right-3 text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center font-bold"
+            >
+              ✕
+            </button>
+            <div className="relative w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-amber-400 shadow-xl bg-black">
+              <Image
+                src="/assets/logo.jpg"
+                alt="VR Associates Logo Full"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <h3 className="text-xl font-black text-white mt-4">VR ASSOCIATES</h3>
+            <p className="text-xs text-amber-400 font-bold uppercase mt-1">
+              Labour Law &amp; Compliance Consultancy
+            </p>
+            <p className="text-xs text-slate-300 mt-3">
+              Metallic silver VR monogram emblem
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
