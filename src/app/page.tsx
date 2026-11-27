@@ -240,25 +240,26 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-            {/* Visual Column: Expanded width and height */}
+            {/* Visual Column: Complete uncropped showcase image with natural aspect ratio */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-200 hover:border-amber-400 bg-slate-900 group transition-all duration-300">
-                <Image
-                  src="/assets/about-showcase.jpg"
-                  alt="VR Associates Professional Consultancy Showcase"
-                  width={900}
-                  height={600}
-                  className="w-full h-auto min-h-[360px] sm:min-h-[460px] object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent flex items-end p-6 sm:p-8">
-                  <div className="text-white">
-                    <span className="text-xs font-black text-amber-400 tracking-wider uppercase block mb-1.5">
-                      Digital Compliance Solutions
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-black leading-snug">
-                      Complete Business Compliance &amp; Registration Services Under One Roof
-                    </h3>
-                  </div>
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-200 hover:border-amber-400 bg-[#061D43] group transition-all duration-300 p-2 sm:p-3">
+                <div className="relative w-full rounded-2xl overflow-hidden bg-slate-950">
+                  <Image
+                    src="/assets/about-showcase.jpg"
+                    alt="VR Associates Professional Consultancy Showcase"
+                    width={1024}
+                    height={576}
+                    priority
+                    className="w-full h-auto object-contain rounded-2xl group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                </div>
+                <div className="pt-4 pb-2 px-3 text-center sm:text-left">
+                  <span className="text-xs font-black text-amber-400 tracking-wider uppercase block mb-1">
+                    Digital Compliance Hub
+                  </span>
+                  <h3 className="text-base sm:text-lg font-black text-white leading-snug">
+                    Complete Business Compliance &amp; Registration Services Under One Roof
+                  </h3>
                 </div>
               </div>
             </div>
@@ -474,23 +475,20 @@ export default function HomePage() {
       </section>
 
       {/* ======================================================== */}
-      {/* 5. WORK PROCESS (INTERACTIVE ENHANCED ROADMAP) */}
+      {/* 5. WORK PROCESS (CLEAN WHITE BACKGROUND WITH HIGH CONTRAST CARDS) */}
       {/* ======================================================== */}
-      <section id="process" className="py-24 bg-[#061D43] text-white relative overflow-hidden border-b border-slate-800">
-        {/* Subtle ambient lighting */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-amber-400/5 blur-[120px] rounded-full pointer-events-none" />
-
+      <section id="process" className="py-24 bg-white text-slate-800 relative overflow-hidden border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-20">
-            <span className="text-xs font-black tracking-widest text-amber-400 uppercase bg-[#04122B] px-4 py-1.5 rounded-full border border-amber-400/30 shadow-sm inline-flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <span className="text-xs font-black tracking-widest text-blue-900 uppercase bg-blue-50 px-4 py-1.5 rounded-full border border-blue-200 shadow-sm inline-flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>Step-by-Step Execution</span>
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
               Our Work Process
             </h2>
-            <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
               How we take your organization from initial requirement discovery to seamless routine compliance.
             </p>
           </div>
@@ -504,7 +502,7 @@ export default function HomePage() {
               {WORK_PROCESS.map((proc, index) => (
                 <div
                   key={proc.step}
-                  className="bg-[#04122B] hover:bg-gradient-to-b hover:from-[#08285c] hover:to-[#04122B] rounded-3xl p-7 border-2 border-slate-700/80 hover:border-amber-400 shadow-xl hover:shadow-2xl hover:shadow-amber-400/20 hover:-translate-y-3 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
+                  className="bg-[#F8FAFC] hover:bg-[#061D43] rounded-3xl p-7 border-2 border-slate-200 hover:border-amber-400 shadow-md hover:shadow-2xl hover:shadow-amber-400/25 hover:-translate-y-3 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
                 >
                   {/* Subtle hover shimmer */}
                   <div className="card-shimmer" />
@@ -512,30 +510,30 @@ export default function HomePage() {
                   {/* Top Step Pill Badge */}
                   <div>
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-13 h-13 rounded-2xl bg-[#061D43] group-hover:bg-amber-400 border border-slate-700 group-hover:border-amber-300 flex items-center justify-center text-xl font-black text-amber-400 group-hover:text-slate-950 transition-all duration-300 shadow-md group-hover:scale-110 group-hover:rotate-6">
+                      <div className="w-13 h-13 rounded-2xl bg-white group-hover:bg-amber-400 border border-slate-200 group-hover:border-amber-300 flex items-center justify-center text-xl font-black text-[#061D43] group-hover:text-slate-950 transition-all duration-300 shadow-sm group-hover:scale-110 group-hover:rotate-6">
                         {proc.step}
                       </div>
-                      <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 group-hover:text-amber-300 bg-slate-900/90 px-2.5 py-1 rounded-full border border-slate-700 transition-colors">
+                      <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 group-hover:text-amber-300 bg-white group-hover:bg-slate-900 px-2.5 py-1 rounded-full border border-slate-200 group-hover:border-slate-700 transition-colors shadow-xs">
                         Phase {index + 1}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-black text-white group-hover:text-amber-300 mb-3 leading-snug transition-colors duration-200">
+                    <h3 className="text-lg font-black text-slate-900 group-hover:text-white mb-3 leading-snug transition-colors duration-200">
                       {proc.title}
                     </h3>
 
-                    <p className="text-xs text-slate-300 group-hover:text-slate-100 leading-relaxed transition-colors duration-200">
+                    <p className="text-xs text-slate-600 group-hover:text-slate-200 leading-relaxed transition-colors duration-200">
                       {proc.desc}
                     </p>
                   </div>
 
                   {/* Bottom Progress Footprint */}
-                  <div className="pt-6 mt-6 border-t border-slate-800/80 group-hover:border-slate-700 flex items-center justify-between text-[11px] text-slate-400 group-hover:text-white transition-colors">
+                  <div className="pt-6 mt-6 border-t border-slate-200 group-hover:border-slate-700 flex items-center justify-between text-[11px] text-slate-500 group-hover:text-slate-200 transition-colors">
                     <span className="flex items-center gap-1.5 font-bold">
-                      <Clock className="w-3.5 h-3.5 text-amber-400" />
+                      <Clock className="w-3.5 h-3.5 text-amber-500 group-hover:text-amber-400" />
                       <span>Stage 0{index + 1} of 05</span>
                     </span>
-                    <span className="w-2 h-2 rounded-full bg-slate-600 group-hover:bg-amber-400 transition-colors" />
+                    <span className="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-amber-400 transition-colors" />
                   </div>
                 </div>
               ))}
@@ -546,9 +544,9 @@ export default function HomePage() {
           <div className="mt-16 text-center">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 bg-[#F9CB05] hover:bg-[#ffe14d] text-[#04122B] font-extrabold px-8 py-4 rounded-xl text-sm shadow-xl hover:shadow-amber-400/30 hover:-translate-y-1 transition-all duration-200"
+              className="inline-flex items-center gap-2 bg-[#061D43] hover:bg-[#0D3970] text-white font-extrabold px-8 py-4 rounded-xl text-sm shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-200"
             >
-              <ShieldCheck className="w-5 h-5 text-[#04122B]" />
+              <ShieldCheck className="w-5 h-5 text-amber-400" />
               <span>Initiate Phase 1: Free Discovery Consultation</span>
             </a>
           </div>
