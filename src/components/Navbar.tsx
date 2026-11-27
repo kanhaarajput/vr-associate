@@ -116,13 +116,13 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* CTA Button */}
+        {/* CTA Button with yellow background, strong contrast, and hover animations */}
         <div className="hidden sm:flex items-center gap-3">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-sm shadow-md hover:shadow-lg transition-all"
+            className="inline-flex items-center gap-2 bg-[#F9CB05] hover:bg-[#ffe14d] text-[#04122B] font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md hover:shadow-xl hover:shadow-amber-400/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 border border-amber-300"
           >
-            <ShieldCheck className="w-4 h-4 text-slate-900" />
+            <ShieldCheck className="w-4 h-4 text-[#04122B]" />
             <span>Get Free Consultation</span>
           </a>
         </div>

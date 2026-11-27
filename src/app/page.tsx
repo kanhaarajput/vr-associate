@@ -28,6 +28,7 @@ import {
   WHY_CHOOSE_US,
   WORK_PROCESS
 } from "@/data/company";
+import FloatingBubbles from "@/components/FloatingBubbles";
 
 const getServiceIcon = (iconName: string) => {
   switch (iconName) {
@@ -70,10 +71,12 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* ======================================================== */}
-      {/* 1. HERO SECTION (SOLID NAVY BLUE AS REQUESTED) */}
+      {/* 1. HERO SECTION WITH ANIMATED FLOATING BUBBLES */}
       {/* ======================================================== */}
-      <section className="bg-[#061D43] text-white pt-12 pb-20 lg:pt-16 lg:pb-28 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-[#061D43] text-white pt-12 pb-20 lg:pt-16 lg:pb-28 border-b border-slate-800 overflow-hidden">
+        {/* Animated Floating Bubbles */}
+        <FloatingBubbles />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
             {/* Left Content Column */}

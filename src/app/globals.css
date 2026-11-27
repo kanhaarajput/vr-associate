@@ -21,3 +21,39 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   overflow-x: hidden;
 }
+
+/* Floating bubbles keyframes */
+@keyframes bubbleFloat {
+  0% {
+    transform: translateY(0) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-900px) scale(1.15) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.bubble-float {
+  animation: bubbleFloat infinite linear;
+}
+
+/* Subtle glow breathing effect */
+@keyframes glowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(249, 203, 5, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(249, 203, 5, 0.7));
+  }
+}
+
+.glow-pulse {
+  animation: glowPulse 4s ease-in-out infinite;
+}
