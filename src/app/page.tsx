@@ -29,7 +29,7 @@ import {
   WORK_PROCESS
 } from "@/data/company";
 import FloatingBubbles from "@/components/FloatingBubbles";
-import ServicesCarousel from "@/components/ServicesCarousel";
+import WhyChooseCarousel from "@/components/WhyChooseCarousel";
 
 const getServiceIcon = (iconName: string) => {
   switch (iconName) {
@@ -356,8 +356,58 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Service Cards Carousel with Continuous Motion and Hover Pause */}
-          <ServicesCarousel />
+          {/* Service Cards Grid (8 Core Services with animated hover highlight & color shift) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {SERVICES.map((s) => (
+              <div
+                key={s.id}
+                id={s.id}
+                className="bg-white hover:bg-gradient-to-b hover:from-[#061D43] hover:to-[#04122B] rounded-2xl p-6 border-2 border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-2xl hover:shadow-amber-400/25 hover:-translate-y-2.5 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
+              >
+                {/* Subtle animated top highlight accent bar */}
+                <div className="absolute top-0 left-0 right-0 h-1.5 bg-transparent group-hover:bg-gradient-to-r group-hover:from-amber-400 group-hover:via-yellow-300 group-hover:to-amber-500 transition-all duration-300" />
+
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 group-hover:bg-[#0D3970] group-hover:border-amber-400/50 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm">
+                    {getServiceIcon(s.icon)}
+                  </div>
+
+                  <span className="text-[11px] font-bold text-amber-600 group-hover:text-amber-400 uppercase tracking-wider block mb-1 transition-colors">
+                    {s.category}
+                  </span>
+
+                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-white transition-colors duration-200">
+                    {s.title}
+                  </h3>
+
+                  <p className="text-slate-500 group-hover:text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed transition-colors duration-200">
+                    {s.shortDesc}
+                  </p>
+
+                  <div className="my-5 border-t border-slate-100 group-hover:border-slate-800 transition-colors"></div>
+
+                  <ul className="space-y-2 text-xs text-slate-700 group-hover:text-slate-200 transition-colors">
+                    {s.points.map((p, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-amber-500 font-black shrink-0">✓</span>
+                        <span className="leading-tight">{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-6 mt-4 border-t border-slate-100 group-hover:border-slate-800/80 transition-colors">
+                  <a
+                    href="#contact"
+                    className="w-full py-2.5 px-3 rounded-xl bg-slate-50 group-hover:bg-amber-400 text-slate-700 group-hover:text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-all duration-200 shadow-sm group-hover:shadow-md"
+                  >
+                    <span>Inquire for {s.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
 
           {/* Under Service Banner */}
           <div className="mt-14 bg-gradient-to-r from-[#061D43] to-[#0D3970] rounded-2xl p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
@@ -399,48 +449,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {WHY_CHOOSE_US.map((item, index) => (
-              <div
-                key={index}
-                className="p-8 rounded-2xl bg-gradient-to-b from-[#F5F7FA] to-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden"
-              >
-                <div className="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center text-sm mb-6 shadow-sm">
-                  0{index + 1}
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-
-            {/* Banner card */}
-            <div className="p-8 rounded-2xl bg-[#1E293B] text-white flex flex-col justify-between border border-slate-800 shadow-lg">
-              <div>
-                <span className="text-amber-400 text-xs font-bold tracking-widest uppercase">
-                  Verified Approach
-                </span>
-                <h3 className="text-xl font-bold text-white mt-2 mb-3">
-                  100% Statutory Focus
-                </h3>
-                <p className="text-slate-300 text-sm leading-relaxed">
-                  Every filing and challan undergoes rigorous verification against applicable central and state guidelines.
-                </p>
-              </div>
-              <div className="pt-6">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-bold text-sm"
-                >
-                  <span>Connect with us today</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </div>
+          {/* Auto-scrolling interactive carousel */}
+          <WhyChooseCarousel items={WHY_CHOOSE_US} />
 
         </div>
       </section>
