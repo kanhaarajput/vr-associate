@@ -1,0 +1,660 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ShieldCheck,
+  Save,
+  Lock,
+  Phone,
+  Mail,
+  Plus,
+  Trash2,
+  CheckCircle2,
+  RefreshCw,
+  LogOut,
+  Users,
+  Briefcase,
+  FileText,
+  AlertCircle,
+  Eye
+} from "lucide-react";
+import { CMSData } from "@/lib/cmsStore";
+
+export default function AdminPanelPage() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [passwordInput, setPasswordInput] = useState("");
+  const [authError, setAuthError] = useState("");
+  const [activeTab, setActiveTab] = useState<"company" | "services" | "whyUs" | "process" | "leads">("company");
+  const [cms, setCms] = useState<CMSData | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<string>("");
+
+  // Check session storage on mount
+  useEffect(() => {
+    const savedToken = sessionStorage.getItem("vr_admin_auth");
+    if (savedToken) {
+      setIsAuthenticated(true);
+      fetchCMSData();
+    }
+  }, []);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (passwordInput === "vr@admin2026" || passwordInput === "admin") {
+      setIsAuthenticated(true);
+      sessionStorage.setItem("vr_admin_auth", passwordInput);
+      setAuthError("");
+      fetchCMSData();
+    } else {
+      setAuthError("Invalid Administrator Passphrase. Please check and try again.");
+    }
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    sessionStorage.removeItem("vr_admin_auth");
+    setPasswordInput("");
+  };
+
+  const fetchCMSData = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/cms");
+      const json = await res.json();
+      if (json.success && json.data) {
+        setCms(json.data);
+      }
+    } catch (e) {
+      console.error("Failed to load CMS data:", e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSave = async () => {
+    if (!cms) return;
+    setLoading(true);
+    setSaveStatus("Saving changes...");
+    try {
+      const token = sessionStorage.getItem("vr_admin_auth") || "vr@admin2026";
+      const res = await fetch("/api/cms", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: token, data: cms }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setSaveStatus("✓ All changes successfully saved and applied to live site!");
+        setTimeout(() => setSaveStatus(""), 4000);
+      } else {
+        setSaveStatus(`Error: ${json.error || "Failed to save"}`);
+      }
+    } catch (e) {
+      setSaveStatus("Server communication error occurred while saving.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Login view
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-[#04122B] flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-[#061D43] border-2 border-slate-700 p-8 rounded-3xl shadow-2xl text-white">
+          <div className="flex flex-col items-center text-center mb-8">
+            <div className="relative w-24 h-24 rounded-full overflow-hidden border-4 border-amber-400 p-1 bg-black shadow-xl mb-4">
+              <Image src="/assets/logo.jpg" alt="VR Associates Logo" fill className="object-cover" />
+            </div>
+            <h1 className="text-2xl font-black tracking-wider text-white">VR ASSOCIATES</h1>
+            <p className="text-xs uppercase tracking-widest text-amber-400 font-bold mt-1">
+              CMS Admin Control Portal
+            </p>
+          </div>
+
+          {authError && (
+            <div className="mb-6 p-4 rounded-xl bg-rose-950/80 border border-rose-500 text-rose-300 text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+              <span>{authError}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleLogin} className="space-y-5">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                Administrator Key / Password
+              </label>
+              <div className="relative">
+                <input
+                  type="password"
+                  required
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  placeholder="Enter administrator password..."
+                  className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-700 bg-[#04122B] text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                />
+                <Lock className="w-5 h-5 text-amber-400 absolute left-3.5 top-3.5" />
+              </div>
+              <p className="text-[11px] text-slate-400 mt-2">
+                Default Master Passphrase: <code className="text-amber-400 font-mono">vr@admin2026</code>
+              </p>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-3.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black rounded-xl text-sm transition-all shadow-lg hover:shadow-amber-400/20"
+            >
+              Unlock Admin Dashboard &rarr;
+            </button>
+          </form>
+
+          <div className="mt-8 pt-6 border-t border-slate-800 text-center">
+            <Link href="/" className="text-xs text-slate-400 hover:text-amber-400 transition-colors">
+              &larr; Return to Public Website
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Dashboard view
+  return (
+    <div className="min-h-screen bg-[#F5F7FA] text-slate-900 flex flex-col">
+      {/* Top Admin Bar */}
+      <header className="bg-[#061D43] text-white border-b border-slate-800 px-6 py-4 sticky top-0 z-40 shadow-md">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-amber-400 bg-black shrink-0">
+              <Image src="/assets/logo.jpg" alt="VR Logo" fill className="object-cover" />
+            </div>
+            <div>
+              <h1 className="text-lg font-black tracking-wider text-white">VR ASSOCIATES</h1>
+              <span className="text-[10px] text-amber-400 uppercase font-bold tracking-widest">
+                CMS Management Console (/vr_admin)
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              target="_blank"
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition-colors"
+            >
+              <Eye className="w-3.5 h-3.5 text-amber-400" />
+              <span>Preview Live Site</span>
+            </Link>
+
+            <button
+              onClick={handleSave}
+              disabled={loading}
+              className="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-black flex items-center gap-1.5 transition-all shadow-md disabled:opacity-50"
+            >
+              <Save className="w-4 h-4 text-slate-950" />
+              <span>{loading ? "Publishing..." : "Save All Changes"}</span>
+            </button>
+
+            <button
+              onClick={handleLogout}
+              className="p-2 rounded-xl bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-400 transition-colors"
+              title="Logout"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Save Status Banner */}
+      {saveStatus && (
+        <div className="bg-emerald-600 text-white text-xs font-bold py-2.5 px-4 text-center shadow-inner transition-all flex items-center justify-center gap-2">
+          <CheckCircle2 className="w-4 h-4" />
+          <span>{saveStatus}</span>
+        </div>
+      )}
+
+      {/* Main Admin Workspace */}
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 flex-grow">
+        {/* Navigation Tabs */}
+        <div className="flex flex-wrap gap-2 border-b border-slate-300 pb-4 mb-8">
+          <button
+            onClick={() => setActiveTab("company")}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              activeTab === "company"
+                ? "bg-[#061D43] text-white shadow-md"
+                : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200"
+            }`}
+          >
+            <Briefcase className="w-4 h-4 text-amber-400" />
+            <span>Company Info &amp; Contacts</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("services")}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              activeTab === "services"
+                ? "bg-[#061D43] text-white shadow-md"
+                : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200"
+            }`}
+          >
+            <FileText className="w-4 h-4 text-amber-400" />
+            <span>Manage Services ({cms?.services?.length || 0})</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("whyUs")}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              activeTab === "whyUs"
+                ? "bg-[#061D43] text-white shadow-md"
+                : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200"
+            }`}
+          >
+            <ShieldCheck className="w-4 h-4 text-amber-400" />
+            <span>Why Choose Us Carousel</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("process")}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              activeTab === "process"
+                ? "bg-[#061D43] text-white shadow-md"
+                : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200"
+            }`}
+          >
+            <RefreshCw className="w-4 h-4 text-amber-400" />
+            <span>Work Process Steps</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("leads")}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ml-auto ${
+              activeTab === "leads"
+                ? "bg-emerald-700 text-white shadow-md"
+                : "bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200"
+            }`}
+          >
+            <Users className="w-4 h-4 text-emerald-500" />
+            <span>Customer Inquiries ({cms?.leads?.length || 0})</span>
+          </button>
+        </div>
+
+        {/* Tab 1: Company Profile & Contacts */}
+        {activeTab === "company" && cms && (
+          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
+            <h2 className="text-xl font-black text-[#061D43] border-b pb-3">Company Identity &amp; Contact Numbers</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Company Name</label>
+                <input
+                  type="text"
+                  value={cms.company.name}
+                  onChange={(e) => setCms({ ...cms, company: { ...cms.company, name: e.target.value } })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Business Category / Tagline</label>
+                <input
+                  type="text"
+                  value={cms.company.category}
+                  onChange={(e) => setCms({ ...cms, company: { ...cms.company, category: e.target.value } })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Hero Main Headline</label>
+                <input
+                  type="text"
+                  value={cms.company.headline}
+                  onChange={(e) => setCms({ ...cms, company: { ...cms.company, headline: e.target.value } })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Hero Sub-headline</label>
+                <input
+                  type="text"
+                  value={cms.company.subheadline}
+                  onChange={(e) => setCms({ ...cms, company: { ...cms.company, subheadline: e.target.value } })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Official Email Address</label>
+                <input
+                  type="email"
+                  value={cms.company.email}
+                  onChange={(e) => setCms({ ...cms, company: { ...cms.company, email: e.target.value } })}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Phone 1 (Display &amp; Call)</label>
+                <input
+                  type="text"
+                  value={cms.company.phones[0].display}
+                  onChange={(e) => {
+                    const updatedPhones = [...cms.company.phones];
+                    updatedPhones[0].display = e.target.value;
+                    setCms({ ...cms, company: { ...cms.company, phones: updatedPhones } });
+                  }}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Phone 2 (Secondary Call / Inquiries)</label>
+                <input
+                  type="text"
+                  value={cms.company.phones[1].display}
+                  onChange={(e) => {
+                    const updatedPhones = [...cms.company.phones];
+                    updatedPhones[1].display = e.target.value;
+                    setCms({ ...cms, company: { ...cms.company, phones: updatedPhones } });
+                  }}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp Chat Number</label>
+                <input
+                  type="text"
+                  value={cms.company.phones[0].whatsapp}
+                  onChange={(e) => {
+                    const updatedPhones = [...cms.company.phones];
+                    updatedPhones[0].whatsapp = e.target.value;
+                    setCms({ ...cms, company: { ...cms.company, phones: updatedPhones } });
+                  }}
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono"
+                />
+              </div>
+            </div>
+
+            <div className="pt-4">
+              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Legal Compliance Disclaimer</label>
+              <textarea
+                rows={3}
+                value={cms.company.disclaimer}
+                onChange={(e) => setCms({ ...cms, company: { ...cms.company, disclaimer: e.target.value } })}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-600"
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Tab 2: Manage Services */}
+        {activeTab === "services" && cms && (
+          <div className="space-y-6">
+            <div className="flex justify-between items-center bg-white p-6 rounded-2xl border border-slate-200">
+              <div>
+                <h2 className="text-xl font-black text-[#061D43]">Website Services ({cms.services.length})</h2>
+                <p className="text-xs text-slate-500">Edit titles, summaries, and key deliverable bullet points</p>
+              </div>
+              <button
+                onClick={() => {
+                  const newService = {
+                    id: `service-${Date.now()}`,
+                    title: "New Corporate Compliance Service",
+                    category: "Consultancy",
+                    shortDesc: "Complete support and advisory for corporate statutory requirements.",
+                    points: ["Registration & Documentation", "Filing & Challan Generation", "Annual Advisory"],
+                    icon: "ShieldCheck",
+                  };
+                  setCms({ ...cms, services: [...cms.services, newService] });
+                }}
+                className="px-4 py-2 bg-[#061D43] hover:bg-[#0D3970] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow"
+              >
+                <Plus className="w-4 h-4 text-amber-400" /> Add New Service
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {cms.services.map((service, index) => (
+                <div key={service.id} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                  <div className="flex justify-between items-start gap-4">
+                    <span className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-black text-xs flex items-center justify-center shrink-0">
+                      0{index + 1}
+                    </span>
+                    <button
+                      onClick={() => {
+                        const updated = cms.services.filter((s) => s.id !== service.id);
+                        setCms({ ...cms, services: updated });
+                      }}
+                      className="text-slate-400 hover:text-rose-600 p-1"
+                      title="Delete Service"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Service Title</label>
+                    <input
+                      type="text"
+                      value={service.title}
+                      onChange={(e) => {
+                        const updated = [...cms.services];
+                        updated[index].title = e.target.value;
+                        setCms({ ...cms, services: updated });
+                      }}
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold text-[#061D43]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Category</label>
+                    <input
+                      type="text"
+                      value={service.category}
+                      onChange={(e) => {
+                        const updated = [...cms.services];
+                        updated[index].category = e.target.value;
+                        setCms({ ...cms, services: updated });
+                      }}
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Short Description</label>
+                    <textarea
+                      rows={2}
+                      value={service.shortDesc}
+                      onChange={(e) => {
+                        const updated = [...cms.services];
+                        updated[index].shortDesc = e.target.value;
+                        setCms({ ...cms, services: updated });
+                      }}
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-700"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Key Deliverables (one per line)</label>
+                    <textarea
+                      rows={3}
+                      value={service.points.join("\n")}
+                      onChange={(e) => {
+                        const updated = [...cms.services];
+                        updated[index].points = e.target.value.split("\n").filter((p) => p.trim().length > 0);
+                        setCms({ ...cms, services: updated });
+                      }}
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Tab 3: Why Choose Us Carousel */}
+        {activeTab === "whyUs" && cms && (
+          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
+            <h2 className="text-xl font-black text-[#061D43] border-b pb-3">Why Choose Us (Continuous Carousel Cards)</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {cms.whyChooseUs.map((item, index) => (
+                <div key={index} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <span className="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center">
+                    0{index + 1}
+                  </span>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Headline</label>
+                    <input
+                      type="text"
+                      value={item.title}
+                      onChange={(e) => {
+                        const updated = [...cms.whyChooseUs];
+                        updated[index].title = e.target.value;
+                        setCms({ ...cms, whyChooseUs: updated });
+                      }}
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm font-bold text-[#061D43]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Description</label>
+                    <textarea
+                      rows={3}
+                      value={item.desc}
+                      onChange={(e) => {
+                        const updated = [...cms.whyChooseUs];
+                        updated[index].desc = e.target.value;
+                        setCms({ ...cms, whyChooseUs: updated });
+                      }}
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-700"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Tab 4: Work Process Steps */}
+        {activeTab === "process" && cms && (
+          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
+            <h2 className="text-xl font-black text-[#061D43] border-b pb-3">Our Work Process (5-Phase Roadmap)</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+              {cms.workProcess.map((proc, index) => (
+                <div key={proc.step} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div className="text-2xl font-black text-[#061D43] font-mono">{proc.step}</div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Stage Title</label>
+                    <input
+                      type="text"
+                      value={proc.title}
+                      onChange={(e) => {
+                        const updated = [...cms.workProcess];
+                        updated[index].title = e.target.value;
+                        setCms({ ...cms, workProcess: updated });
+                      }}
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold text-[#061D43]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Description</label>
+                    <textarea
+                      rows={4}
+                      value={proc.desc}
+                      onChange={(e) => {
+                        const updated = [...cms.workProcess];
+                        updated[index].desc = e.target.value;
+                        setCms({ ...cms, workProcess: updated });
+                      }}
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs text-slate-700"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Tab 5: Client Consultation Leads */}
+        {activeTab === "leads" && cms && (
+          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
+            <div className="flex justify-between items-center border-b pb-4">
+              <div>
+                <h2 className="text-xl font-black text-[#061D43]">Incoming Business Inquiries ({cms.leads?.length || 0})</h2>
+                <p className="text-xs text-slate-500">Live consultation submissions from the website contact forms</p>
+              </div>
+              <button
+                onClick={() => {
+                  if (confirm("Are you sure you want to clear older inquiries?")) {
+                    setCms({ ...cms, leads: [] });
+                  }
+                }}
+                className="text-xs text-rose-600 hover:text-rose-700 font-bold"
+              >
+                Clear All Inquiries
+              </button>
+            </div>
+
+            {(!cms.leads || cms.leads.length === 0) ? (
+              <div className="py-12 text-center text-slate-400 text-sm">
+                No customer inquiries received yet. New submissions will appear here in real-time.
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-slate-500 uppercase tracking-wider">
+                      <th className="py-3 px-4">Date</th>
+                      <th className="py-3 px-4">Client Name</th>
+                      <th className="py-3 px-4">Contact Phone</th>
+                      <th className="py-3 px-4">Email</th>
+                      <th className="py-3 px-4">Service Required</th>
+                      <th className="py-3 px-4">Client Notes</th>
+                      <th className="py-3 px-4">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {cms.leads.map((lead) => (
+                      <tr key={lead.id} className="hover:bg-slate-50">
+                        <td className="py-3.5 px-4 text-slate-400 whitespace-nowrap">
+                          {new Date(lead.createdAt).toLocaleDateString()}
+                        </td>
+                        <td className="py-3.5 px-4 font-bold text-[#061D43] whitespace-nowrap">{lead.name}</td>
+                        <td className="py-3.5 px-4 whitespace-nowrap">
+                          <a href={`tel:${lead.phone}`} className="font-bold text-blue-700 hover:underline">
+                            {lead.phone}
+                          </a>
+                        </td>
+                        <td className="py-3.5 px-4 text-slate-600">{lead.email}</td>
+                        <td className="py-3.5 px-4">
+                          <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold text-[11px]">
+                            {lead.service}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-slate-600 max-w-xs truncate">{lead.message}</td>
+                        <td className="py-3.5 px-4 whitespace-nowrap">
+                          <a
+                            href={`https://wa.me/91${lead.phone.replace(/[^0-9]/g, "")}?text=Hello%20${encodeURIComponent(lead.name)},%20this%20is%20VR%20Associates%20following%20up%20on%20your%20compliance%20inquiry.`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-[11px] inline-block"
+                          >
+                            WhatsApp
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
