@@ -1142,10 +1142,6 @@ video {
   background-color: rgb(4 18 43 / var(--tw-bg-opacity, 1));
 }
 
-.bg-\[\#04122B\]\/80 {
-  background-color: rgb(4 18 43 / 0.8);
-}
-
 .bg-\[\#061D43\] {
   --tw-bg-opacity: 1;
   background-color: rgb(6 29 67 / var(--tw-bg-opacity, 1));
@@ -1155,9 +1151,23 @@ video {
   background-color: rgb(6 29 67 / 0.95);
 }
 
-.bg-\[\#0D3970\] {
+.bg-\[\#0F172A\] {
   --tw-bg-opacity: 1;
-  background-color: rgb(13 57 112 / var(--tw-bg-opacity, 1));
+  background-color: rgb(15 23 42 / var(--tw-bg-opacity, 1));
+}
+
+.bg-\[\#0F172A\]\/80 {
+  background-color: rgb(15 23 42 / 0.8);
+}
+
+.bg-\[\#1E293B\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+}
+
+.bg-\[\#334155\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(51 65 85 / var(--tw-bg-opacity, 1));
 }
 
 .bg-\[\#F5F7FA\] {
@@ -1439,8 +1449,8 @@ video {
   padding-bottom: 1.5rem;
 }
 
-.pb-20 {
-  padding-bottom: 5rem;
+.pb-24 {
+  padding-bottom: 6rem;
 }
 
 .pb-6 {
@@ -1451,8 +1461,8 @@ video {
   padding-left: 1rem;
 }
 
-.pt-12 {
-  padding-top: 3rem;
+.pt-16 {
+  padding-top: 4rem;
 }
 
 .pt-2 {
@@ -1598,11 +1608,6 @@ video {
 .text-\[\#061D43\] {
   --tw-text-opacity: 1;
   color: rgb(6 29 67 / var(--tw-text-opacity, 1));
-}
-
-.text-\[\#0D3970\] {
-  --tw-text-opacity: 1;
-  color: rgb(13 57 112 / var(--tw-text-opacity, 1));
 }
 
 .text-amber-400 {
@@ -1955,11 +1960,6 @@ body {
   border-color: rgb(251 191 36 / var(--tw-border-opacity, 1));
 }
 
-.hover\:bg-\[\#061D43\]:hover {
-  --tw-bg-opacity: 1;
-  background-color: rgb(6 29 67 / var(--tw-bg-opacity, 1));
-}
-
 .hover\:bg-\[\#0D3970\]:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(13 57 112 / var(--tw-bg-opacity, 1));
@@ -1968,6 +1968,16 @@ body {
 .hover\:bg-\[\#0f4487\]:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(15 68 135 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-\[\#1E293B\]:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-\[\#334155\]:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(51 65 85 / var(--tw-bg-opacity, 1));
 }
 
 .hover\:bg-\[\#ffe14d\]:hover {
@@ -2109,9 +2119,9 @@ body {
   border-color: rgb(251 191 36 / 0.5);
 }
 
-.group:hover .group-hover\:bg-\[\#061D43\] {
+.group:hover .group-hover\:bg-\[\#1E293B\] {
   --tw-bg-opacity: 1;
-  background-color: rgb(6 29 67 / var(--tw-bg-opacity, 1));
+  background-color: rgb(30 41 59 / var(--tw-bg-opacity, 1));
 }
 
 .group:hover .group-hover\:text-amber-400 {
@@ -2285,12 +2295,12 @@ body {
     padding-right: 2rem;
   }
 
-  .lg\:pb-28 {
-    padding-bottom: 7rem;
+  .lg\:pb-32 {
+    padding-bottom: 8rem;
   }
 
-  .lg\:pt-16 {
-    padding-top: 4rem;
+  .lg\:pt-20 {
+    padding-top: 5rem;
   }
 
   .lg\:text-left {

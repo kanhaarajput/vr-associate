@@ -73,7 +73,7 @@ export default function HomePage() {
       {/* ======================================================== */}
       {/* 1. HERO SECTION WITH ANIMATED FLOATING BUBBLES */}
       {/* ======================================================== */}
-      <section className="relative bg-[#061D43] text-white pt-12 pb-20 lg:pt-16 lg:pb-28 border-b border-slate-800 overflow-hidden">
+      <section className="relative bg-[#061D43] text-white pt-16 pb-24 lg:pt-20 lg:pb-32 border-b border-slate-800 overflow-hidden">
         {/* Animated Floating Bubbles */}
         <FloatingBubbles />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -82,7 +82,7 @@ export default function HomePage() {
             {/* Left Content Column */}
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#04122B] border border-amber-400/40 text-amber-400 text-xs sm:text-sm font-semibold tracking-wide">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F172A] border border-amber-400/40 text-amber-400 text-xs sm:text-sm font-semibold tracking-wide">
                 <Sparkles className="w-4 h-4 text-amber-400" />
                 <span>Your Trusted Compliance Partner for Businesses</span>
               </div>
@@ -128,7 +128,7 @@ export default function HomePage() {
 
                 <a
                   href="#services"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0D3970] hover:bg-[#0f4487] border border-slate-700 text-white font-semibold px-6 py-3.5 rounded-xl text-base transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#334155] hover:bg-[#0f4487] border border-slate-700 text-white font-semibold px-6 py-3.5 rounded-xl text-base transition-all"
                 >
                   <span>Explore Our Services</span>
                   <ArrowRight className="w-4 h-4 text-amber-400" />
@@ -158,7 +158,7 @@ export default function HomePage() {
 
             {/* Right Column: Hero Visual with VR Associates Logo Emblem */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-md bg-[#04122B] p-7 rounded-3xl border border-slate-700/80 shadow-2xl hover:border-amber-400 hover:shadow-amber-400/20 hover:-translate-y-1 transition-all duration-300 group">
+              <div className="relative w-full max-w-md bg-[#0F172A] p-7 rounded-3xl border border-slate-700/80 shadow-2xl hover:border-amber-400 hover:shadow-amber-400/20 hover:-translate-y-1 transition-all duration-300 group">
                 
                 {/* Visual Emblem Centerpiece with click-to-preview and hover animation */}
                 <div 
@@ -194,19 +194,19 @@ export default function HomePage() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <a href="#epfo" className="p-3 bg-[#061D43] hover:bg-[#0D3970] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
+                    <a href="#epfo" className="p-3 bg-[#1E293B] hover:bg-[#334155] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
                       <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       <span className="text-slate-200 font-medium">EPFO &amp; ESIC</span>
                     </a>
-                    <a href="#payroll-hr" className="p-3 bg-[#061D43] hover:bg-[#0D3970] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
+                    <a href="#payroll-hr" className="p-3 bg-[#1E293B] hover:bg-[#334155] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
                       <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       <span className="text-slate-200 font-medium">Payroll &amp; HR</span>
                     </a>
-                    <a href="#labour-law" className="p-3 bg-[#061D43] hover:bg-[#0D3970] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
+                    <a href="#labour-law" className="p-3 bg-[#1E293B] hover:bg-[#334155] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
                       <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       <span className="text-slate-200 font-medium">Labour Law</span>
                     </a>
-                    <a href="#gst" className="p-3 bg-[#061D43] hover:bg-[#0D3970] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
+                    <a href="#gst" className="p-3 bg-[#1E293B] hover:bg-[#334155] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
                       <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       <span className="text-slate-200 font-medium">GST &amp; Licences</span>
                     </a>
@@ -269,7 +269,7 @@ export default function HomePage() {
                 <span>About VR Associates</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#061D43] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                 Your Trusted Partner in Business Compliance
               </h2>
 
@@ -318,7 +318,7 @@ export default function HomePage() {
               <div className="pt-4 flex flex-wrap gap-4 items-center">
                 <a
                   href="#contact"
-                  className="bg-[#061D43] hover:bg-[#0D3970] text-white font-bold px-6 py-3 rounded-xl text-sm transition-all shadow-md"
+                  className="bg-[#1E293B] hover:bg-[#334155] text-white font-bold px-6 py-3 rounded-xl text-sm transition-all shadow-md"
                 >
                   Contact Our Advisors
                 </a>
@@ -344,10 +344,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <span className="text-xs font-bold tracking-widest text-[#0D3970] uppercase bg-amber-400/20 px-3 py-1 rounded-full border border-amber-400/30">
+            <span className="text-xs font-bold tracking-widest text-slate-800 uppercase bg-amber-400/20 px-3 py-1 rounded-full border border-amber-400/30">
               Core Capabilities
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#061D43] tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
               Our Professional Services
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">
@@ -364,7 +364,7 @@ export default function HomePage() {
                 className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 group-hover:bg-[#061D43] group-hover:border-[#061D43] transition-colors">
+                  <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 group-hover:bg-[#1E293B] group-hover:border-[#061D43] transition-colors">
                     {getServiceIcon(s.icon)}
                   </div>
 
@@ -372,7 +372,7 @@ export default function HomePage() {
                     {s.category}
                   </span>
 
-                  <h3 className="text-xl font-bold text-[#061D43] group-hover:text-blue-900 transition-colors">
+                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-900 transition-colors">
                     {s.title}
                   </h3>
 
@@ -395,7 +395,7 @@ export default function HomePage() {
                 <div className="pt-6 mt-4 border-t border-slate-100">
                   <a
                     href="#contact"
-                    className="w-full py-2 px-3 rounded-lg bg-slate-50 hover:bg-[#061D43] text-slate-700 hover:text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
+                    className="w-full py-2 px-3 rounded-lg bg-slate-50 hover:bg-[#1E293B] text-slate-700 hover:text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
                   >
                     <span>Inquire for {s.title}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -434,10 +434,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center max-w-2xl mx-auto space-y-4 mb-16">
-            <span className="text-xs font-bold tracking-widest text-[#0D3970] uppercase bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+            <span className="text-xs font-bold tracking-widest text-slate-800 uppercase bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
               Value Proposition
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#061D43] tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
               Why Choose VR Associates?
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">
@@ -454,7 +454,7 @@ export default function HomePage() {
                 <div className="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center text-sm mb-6 shadow-sm">
                   0{index + 1}
                 </div>
-                <h3 className="text-xl font-bold text-[#061D43] mb-3">
+                <h3 className="text-xl font-bold text-slate-900 mb-3">
                   {item.title}
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
@@ -464,7 +464,7 @@ export default function HomePage() {
             ))}
 
             {/* Banner card */}
-            <div className="p-8 rounded-2xl bg-[#061D43] text-white flex flex-col justify-between border border-slate-800 shadow-lg">
+            <div className="p-8 rounded-2xl bg-[#1E293B] text-white flex flex-col justify-between border border-slate-800 shadow-lg">
               <div>
                 <span className="text-amber-400 text-xs font-bold tracking-widest uppercase">
                   Verified Approach
@@ -494,7 +494,7 @@ export default function HomePage() {
       {/* ======================================================== */}
       {/* 5. WORK PROCESS (5 CLEAR STEPS) */}
       {/* ======================================================== */}
-      <section id="process" className="py-24 bg-[#061D43] text-white relative">
+      <section id="process" className="py-24 bg-[#1E293B] text-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
@@ -513,7 +513,7 @@ export default function HomePage() {
             {WORK_PROCESS.map((proc, index) => (
               <div
                 key={proc.step}
-                className="bg-[#04122B]/80 rounded-2xl p-6 border border-slate-700/80 flex flex-col justify-between hover:border-amber-400 transition-colors"
+                className="bg-[#0F172A]/80 rounded-2xl p-6 border border-slate-700/80 flex flex-col justify-between hover:border-amber-400 transition-colors"
               >
                 <div>
                   <div className="text-3xl font-black text-amber-400 font-mono mb-4">
@@ -548,10 +548,10 @@ export default function HomePage() {
             {/* Contact Details Column */}
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <span className="text-xs font-bold tracking-widest text-[#0D3970] uppercase bg-amber-400/20 px-3 py-1 rounded-full border border-amber-400/30">
+                <span className="text-xs font-bold tracking-widest text-slate-800 uppercase bg-amber-400/20 px-3 py-1 rounded-full border border-amber-400/30">
                   Direct Consultation
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-black text-[#061D43] mt-3 tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
                   Get Free Consultation For Your Business
                 </h2>
                 <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
@@ -631,7 +631,7 @@ export default function HomePage() {
             {/* Consultation Inquiry Form */}
             <div className="lg:col-span-7">
               <div className="bg-[#F5F7FA] p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-sm">
-                <h3 className="text-2xl font-bold text-[#061D43] mb-2">
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">
                   Request a Free Callback
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-500 mb-6">
@@ -736,7 +736,7 @@ export default function HomePage() {
 
                     <button
                       type="submit"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#061D43] hover:bg-[#0D3970] text-white font-bold px-8 py-3.5 rounded-xl text-sm transition-all shadow-md hover:shadow-lg"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1E293B] hover:bg-[#334155] text-white font-bold px-8 py-3.5 rounded-xl text-sm transition-all shadow-md hover:shadow-lg"
                     >
                       <Send className="w-4 h-4 text-amber-400" />
                       <span>Submit Consultation Request</span>
@@ -760,7 +760,7 @@ export default function HomePage() {
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#04122B] border-2 border-amber-400 p-6 rounded-3xl max-w-sm w-full text-center relative shadow-2xl"
+            className="bg-[#0F172A] border-2 border-amber-400 p-6 rounded-3xl max-w-sm w-full text-center relative shadow-2xl"
           >
             <button
               onClick={() => setLogoModalOpen(false)}
