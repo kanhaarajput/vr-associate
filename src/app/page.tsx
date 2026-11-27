@@ -29,6 +29,7 @@ import {
   WORK_PROCESS
 } from "@/data/company";
 import FloatingBubbles from "@/components/FloatingBubbles";
+import ServicesCarousel from "@/components/ServicesCarousel";
 
 const getServiceIcon = (iconName: string) => {
   switch (iconName) {
@@ -355,55 +356,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Service Cards Grid (8 Core Services) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SERVICES.map((s) => (
-              <div
-                key={s.id}
-                id={s.id}
-                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-4 group-hover:bg-[#1E293B] group-hover:border-[#061D43] transition-colors">
-                    {getServiceIcon(s.icon)}
-                  </div>
-
-                  <span className="text-[11px] font-bold text-amber-600 uppercase tracking-wider block mb-1">
-                    {s.category}
-                  </span>
-
-                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-900 transition-colors">
-                    {s.title}
-                  </h3>
-
-                  <p className="text-slate-500 text-xs sm:text-sm mt-2 leading-relaxed">
-                    {s.shortDesc}
-                  </p>
-
-                  <div className="my-5 border-t border-slate-100"></div>
-
-                  <ul className="space-y-2 text-xs text-slate-700">
-                    {s.points.map((p, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="text-amber-500 font-bold shrink-0">✓</span>
-                        <span className="leading-tight">{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-6 mt-4 border-t border-slate-100">
-                  <a
-                    href="#contact"
-                    className="w-full py-2 px-3 rounded-lg bg-slate-50 hover:bg-[#1E293B] text-slate-700 hover:text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
-                  >
-                    <span>Inquire for {s.title}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
+          {/* Service Cards Carousel with Continuous Motion and Hover Pause */}
+          <ServicesCarousel />
 
           {/* Under Service Banner */}
           <div className="mt-14 bg-gradient-to-r from-[#061D43] to-[#0D3970] rounded-2xl p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
