@@ -13,29 +13,29 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-[#061D43]/95 backdrop-blur-md border-b border-slate-800 shadow-lg text-white transition-all duration-300">
       {/* Top micro bar for quick contacts */}
-      <div className="bg-[#04122B] text-slate-300 text-xs py-2 px-4 sm:px-8 border-b border-slate-800/80">
+      <div className="bg-white text-slate-800 text-xs py-2 px-4 sm:px-8 border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
           <div className="flex items-center gap-4">
-            <span className="hidden sm:inline font-medium text-amber-400">
+            <span className="hidden sm:inline font-bold text-[#061D43]">
               Trusted Compliance Partner for Businesses
             </span>
-            <span className="sm:hidden font-medium text-amber-400">VR Associates</span>
+            <span className="sm:hidden font-bold text-[#061D43]">VR Associates</span>
           </div>
 
-          <div className="flex items-center gap-4 ml-auto text-xs">
+          <div className="flex items-center gap-4 ml-auto text-xs font-semibold">
             <a
               href={`tel:${COMPANY_DETAILS.phones[0].raw}`}
-              className="flex items-center gap-1.5 hover:text-amber-400 transition-colors"
+              className="flex items-center gap-1.5 text-slate-800 hover:text-[#0D3970] transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-amber-400" />
+              <Phone className="w-3.5 h-3.5 text-amber-500" />
               <span>{COMPANY_DETAILS.phones[0].display}</span>
             </a>
-            <span className="text-slate-600">|</span>
+            <span className="text-slate-300">|</span>
             <a
               href={`https://wa.me/${COMPANY_DETAILS.phones[0].whatsapp}?text=Hello%20VR%20Associates,%20I%20would%20like%20to%20inquire%20about%20your%20compliance%20services.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors font-medium"
+              className="flex items-center gap-1.5 text-emerald-600 hover:text-emerald-700 transition-colors"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>WhatsApp</span>
