@@ -61,10 +61,27 @@ export default function AdminPanelPage() {
   const fetchCMSData = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/cms");
-      const json = await res.json();
-      if (json.success && json.data) {
-        setCms(json.data);
+      const [cmsRes, leadsRes] = await Promise.all([
+        fetch("/api/cms", { cache: "no-store" }),
+        fetch("/api/lead", { cache: "no-store" }),
+      ]);
+      const cmsJson = await cmsRes.json();
+      const leadsJson = await leadsRes.json();
+
+      if (cmsJson.success && cmsJson.data) {
+        const loadedData = cmsJson.data;
+        if (leadsJson.success && Array.isArray(leadsJson.enquiries)) {
+          loadedData.leads = leadsJson.enquiries.map((l: any) => ({
+            id: l.id,
+            name: l.name,
+            phone: l.phone,
+            email: l.email || "Not provided",
+            service: l.service || "General Compliance",
+            message: l.message || "",
+            createdAt: l.created_at || new Date().toISOString(),
+          }));
+        }
+        setCms(loadedData);
       }
     } catch (e) {
       console.error("Failed to load CMS data:", e);

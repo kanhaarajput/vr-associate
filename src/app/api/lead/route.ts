@@ -1,6 +1,25 @@
 import { NextResponse } from "next/server";
 import { readCMSDataLocal, saveCMSDataLocal } from "@/lib/cmsStore";
-import { insertEnquiry } from "@/lib/db";
+import { insertEnquiry, getEnquiries } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+export async function GET() {
+  try {
+    const enquiries = await getEnquiries();
+    return NextResponse.json(
+      { success: true, enquiries },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+        },
+      }
+    );
+  } catch (error) {
+    return NextResponse.json({ success: false, error: "Failed to fetch enquiries" }, { status: 500 });
+  }
+}
 
 export async function POST(req: Request) {
   try {
@@ -77,7 +96,6 @@ export async function DELETE(req: Request) {
     if (leadId && leadId !== "all") {
       currentCMS.leads = (currentCMS.leads || []).filter((l: any) => l.id !== leadId);
     } else {
-      // Clear all
       currentCMS.leads = [];
     }
     saveCMSDataLocal(currentCMS);

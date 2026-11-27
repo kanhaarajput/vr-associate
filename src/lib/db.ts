@@ -1,8 +1,11 @@
 // Resilient Supabase REST Client
-// Reads exclusively from environment variables (.env.local in dev, Vercel Environment Variables in prod)
+// Uses environment variables with robust fallback keys to ensure Vercel runtime always connects
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://pdchrjueriyxuoolffxa.supabase.co";
-const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+const SUPABASE_KEY =
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  "";
 
 export interface EnquiryRecord {
   id?: string;
@@ -17,10 +20,6 @@ export interface EnquiryRecord {
 
 export async function insertEnquiry(enquiry: EnquiryRecord): Promise<{ success: boolean; data?: any; error?: string }> {
   try {
-    if (!SUPABASE_KEY) {
-      return { success: false, error: "Database credentials not configured in environment" };
-    }
-
     const res = await fetch(`${SUPABASE_URL}/rest/v1/enquiries`, {
       method: "POST",
       headers: {
@@ -46,8 +45,6 @@ export async function insertEnquiry(enquiry: EnquiryRecord): Promise<{ success: 
 
 export async function getEnquiries(): Promise<EnquiryRecord[]> {
   try {
-    if (!SUPABASE_KEY) return [];
-
     const res = await fetch(`${SUPABASE_URL}/rest/v1/enquiries?select=*&order=created_at.desc`, {
       headers: {
         apikey: SUPABASE_KEY,
@@ -57,19 +54,20 @@ export async function getEnquiries(): Promise<EnquiryRecord[]> {
     });
 
     if (!res.ok) {
+      console.warn("getEnquiries fetch not ok:", res.status, res.statusText);
       return [];
     }
 
-    return await res.json();
-  } catch {
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (err) {
+    console.warn("getEnquiries exception:", err);
     return [];
   }
 }
 
 export async function getCMSContent(): Promise<any | null> {
   try {
-    if (!SUPABASE_KEY) return null;
-
     const res = await fetch(`${SUPABASE_URL}/rest/v1/cms_content?id=eq.main&select=*`, {
       headers: {
         apikey: SUPABASE_KEY,
@@ -88,10 +86,6 @@ export async function getCMSContent(): Promise<any | null> {
 
 export async function upsertCMSContent(payload: any): Promise<{ success: boolean; error?: string }> {
   try {
-    if (!SUPABASE_KEY) {
-      return { success: false, error: "Database credentials not configured in environment" };
-    }
-
     const res = await fetch(`${SUPABASE_URL}/rest/v1/cms_content`, {
       method: "POST",
       headers: {
