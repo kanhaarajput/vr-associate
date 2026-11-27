@@ -376,7 +376,7 @@ export default function HomePage() {
                     {s.category}
                   </span>
 
-                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-white transition-colors duration-200">
+                  <h3 className="text-xl font-bold text-[#061D43] group-hover:text-amber-300 transition-colors duration-200">
                     {s.title}
                   </h3>
 
