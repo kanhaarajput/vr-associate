@@ -156,41 +156,28 @@ export default function Footer() {
               Quick Links
             </h4>
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/" className="hover:text-amber-400 transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="#about" className="hover:text-amber-400 transition-colors">
-                  About {company.name}
-                </Link>
-              </li>
-              <li>
-                <Link href="#why-us" className="hover:text-amber-400 transition-colors">
-                  Why Choose Us
-                </Link>
-              </li>
-              <li>
-                <Link href="#process" className="hover:text-amber-400 transition-colors">
-                  Work Process
-                </Link>
-              </li>
-              <li>
-                <Link href="#contact" className="hover:text-amber-400 transition-colors">
-                  Consultation &amp; Contact
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="/assets/services-poster.jpg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-amber-400 transition-colors inline-flex items-center gap-1 text-amber-400/90 font-medium"
-                >
-                  View Official Services Poster <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </li>
+              {(footer.quickLinks && footer.quickLinks.length > 0
+                ? footer.quickLinks
+                : DEFAULT_FOOTER.quickLinks || []
+              ).map((link, idx) => (
+                <li key={idx}>
+                  <Link href={link.href} className="hover:text-amber-400 transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              {footer.posterLinkText && (
+                <li>
+                  <a
+                    href={footer.posterLinkUrl || "/assets/services-poster.jpg"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-amber-400 transition-colors inline-flex items-center gap-1 text-amber-400/90 font-medium"
+                  >
+                    {footer.posterLinkText} <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 

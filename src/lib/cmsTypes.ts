@@ -10,11 +10,20 @@ export interface CMSHero {
   ctaSecondaryText: string;
 }
 
+export interface CMSFooterLink {
+  label: string;
+  href: string;
+}
+
 export interface CMSFooter {
   tagline: string;
   badgeText: string;
   copyrightText: string;
-  disclaimer: string;
+  disclaimer?: string;
+  quickLinks?: CMSFooterLink[];
+  posterLinkText?: string;
+  posterLinkUrl?: string;
+  bottomTags?: string[];
 }
 
 export interface CMSSocialLinks {
@@ -70,7 +79,17 @@ export const DEFAULT_FOOTER: CMSFooter = {
   tagline: "Your trusted partner for end-to-end statutory business compliance, EPFO, ESIC, GST, and enterprise registrations under one single roof.",
   badgeText: "Accepting New Inquiries",
   copyrightText: "All rights reserved. Dedicated to corporate legal adherence & statutory precision.",
-  disclaimer: COMPANY_DETAILS.disclaimer
+  disclaimer: "",
+  quickLinks: [
+    { label: "Home", href: "/" },
+    { label: "About VR ASSOCIATES", href: "#about" },
+    { label: "Why Choose Us", href: "#why-us" },
+    { label: "Work Process", href: "#process" },
+    { label: "Consultation & Contact", href: "#contact" },
+  ],
+  posterLinkText: "View Official Services Poster",
+  posterLinkUrl: "/assets/services-poster.jpg",
+  bottomTags: ["Pan-India Support", "Corporate Compliance", "Statutory Precision"],
 };
 
 export const DEFAULT_SOCIALS: CMSSocialLinks = {

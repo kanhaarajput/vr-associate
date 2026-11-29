@@ -961,10 +961,10 @@ export default function AdminPanelPage() {
           <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
             <div className="border-b pb-3">
               <h2 className="text-xl font-black text-[#061D43]">Footer Section Content</h2>
-              <p className="text-xs text-slate-500">Edit the bottom branding tagline, inquiry status badge, copyright line, and legal disclaimer</p>
+              <p className="text-xs text-slate-500">Edit branding tagline, status badge, copyright line, quick links, and services poster</p>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-6">
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Footer Brand Tagline / Summary</label>
                 <textarea
@@ -987,70 +987,194 @@ export default function AdminPanelPage() {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Status Badge Text</label>
-                <input
-                  type="text"
-                  value={cms.company.footer?.badgeText || ""}
-                  onChange={(e) =>
-                    setCms({
-                      ...cms,
-                      company: {
-                        ...cms.company,
-                        footer: {
-                          ...(cms.company.footer || DEFAULT_FOOTER),
-                          badgeText: e.target.value,
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Status Badge Text</label>
+                  <input
+                    type="text"
+                    value={cms.company.footer?.badgeText || ""}
+                    onChange={(e) =>
+                      setCms({
+                        ...cms,
+                        company: {
+                          ...cms.company,
+                          footer: {
+                            ...(cms.company.footer || DEFAULT_FOOTER),
+                            badgeText: e.target.value,
+                          },
                         },
-                      },
-                    })
-                  }
-                  placeholder="e.g. Accepting New Inquiries"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
-                />
+                      })
+                    }
+                    placeholder="e.g. Accepting New Inquiries"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Copyright Line</label>
+                  <input
+                    type="text"
+                    value={cms.company.footer?.copyrightText || ""}
+                    onChange={(e) =>
+                      setCms({
+                        ...cms,
+                        company: {
+                          ...cms.company,
+                          footer: {
+                            ...(cms.company.footer || DEFAULT_FOOTER),
+                            copyrightText: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    placeholder="e.g. All rights reserved. Dedicated to corporate legal adherence & statutory precision."
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Copyright Secondary Text</label>
-                <input
-                  type="text"
-                  value={cms.company.footer?.copyrightText || ""}
-                  onChange={(e) =>
-                    setCms({
-                      ...cms,
-                      company: {
-                        ...cms.company,
-                        footer: {
-                          ...(cms.company.footer || DEFAULT_FOOTER),
-                          copyrightText: e.target.value,
+              {/* Quick Links Manager */}
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div className="flex justify-between items-center border-b border-slate-200 pb-2">
+                  <div>
+                    <h4 className="text-xs font-bold uppercase text-slate-800">Footer Quick Links</h4>
+                    <p className="text-[11px] text-slate-500">Edit or re-order links shown in the Quick Links column</p>
+                  </div>
+                  <button
+                    onClick={() => {
+                      const curLinks = cms.company.footer?.quickLinks || DEFAULT_FOOTER.quickLinks || [];
+                      const updated = [...curLinks, { label: "New Link", href: "#" }];
+                      setCms({
+                        ...cms,
+                        company: {
+                          ...cms.company,
+                          footer: {
+                            ...(cms.company.footer || DEFAULT_FOOTER),
+                            quickLinks: updated,
+                          },
                         },
-                      },
-                    })
-                  }
-                  placeholder="e.g. All rights reserved. Dedicated to corporate legal adherence & statutory precision."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
-                />
+                      });
+                    }}
+                    className="px-3 py-1.5 bg-[#061D43] text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-sm"
+                  >
+                    <Plus className="w-3.5 h-3.5 text-amber-400" /> Add Link
+                  </button>
+                </div>
+
+                <div className="space-y-2.5">
+                  {(cms.company.footer?.quickLinks || DEFAULT_FOOTER.quickLinks || []).map((link, lIdx) => (
+                    <div key={lIdx} className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={link.label}
+                        onChange={(e) => {
+                          const curLinks = [...(cms.company.footer?.quickLinks || DEFAULT_FOOTER.quickLinks || [])];
+                          curLinks[lIdx].label = e.target.value;
+                          setCms({
+                            ...cms,
+                            company: {
+                              ...cms.company,
+                              footer: {
+                                ...(cms.company.footer || DEFAULT_FOOTER),
+                                quickLinks: curLinks,
+                              },
+                            },
+                          });
+                        }}
+                        placeholder="Link Label"
+                        className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium"
+                      />
+                      <input
+                        type="text"
+                        value={link.href}
+                        onChange={(e) => {
+                          const curLinks = [...(cms.company.footer?.quickLinks || DEFAULT_FOOTER.quickLinks || [])];
+                          curLinks[lIdx].href = e.target.value;
+                          setCms({
+                            ...cms,
+                            company: {
+                              ...cms.company,
+                              footer: {
+                                ...(cms.company.footer || DEFAULT_FOOTER),
+                                quickLinks: curLinks,
+                              },
+                            },
+                          });
+                        }}
+                        placeholder="URL or anchor (e.g. #contact)"
+                        className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-600"
+                      />
+                      <button
+                        onClick={() => {
+                          const curLinks = [...(cms.company.footer?.quickLinks || DEFAULT_FOOTER.quickLinks || [])];
+                          const updated = curLinks.filter((_, i) => i !== lIdx);
+                          setCms({
+                            ...cms,
+                            company: {
+                              ...cms.company,
+                              footer: {
+                                ...(cms.company.footer || DEFAULT_FOOTER),
+                                quickLinks: updated,
+                              },
+                            },
+                          });
+                        }}
+                        className="text-slate-400 hover:text-rose-600 p-1.5"
+                        title="Remove link"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Footer Legal Disclaimer</label>
-                <textarea
-                  rows={3}
-                  value={cms.company.footer?.disclaimer || ""}
-                  onChange={(e) =>
-                    setCms({
-                      ...cms,
-                      company: {
-                        ...cms.company,
-                        footer: {
-                          ...(cms.company.footer || DEFAULT_FOOTER),
-                          disclaimer: e.target.value,
+              {/* Poster Link */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Official Poster Link Text</label>
+                  <input
+                    type="text"
+                    value={cms.company.footer?.posterLinkText || ""}
+                    onChange={(e) =>
+                      setCms({
+                        ...cms,
+                        company: {
+                          ...cms.company,
+                          footer: {
+                            ...(cms.company.footer || DEFAULT_FOOTER),
+                            posterLinkText: e.target.value,
+                          },
                         },
-                      },
-                    })
-                  }
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-600"
-                />
+                      })
+                    }
+                    placeholder="e.g. View Official Services Poster"
+                    className="w-full px-4 py-2 rounded-xl border border-slate-300 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Poster Target URL</label>
+                  <input
+                    type="text"
+                    value={cms.company.footer?.posterLinkUrl || ""}
+                    onChange={(e) =>
+                      setCms({
+                        ...cms,
+                        company: {
+                          ...cms.company,
+                          footer: {
+                            ...(cms.company.footer || DEFAULT_FOOTER),
+                            posterLinkUrl: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    placeholder="/assets/services-poster.jpg"
+                    className="w-full px-4 py-2 rounded-xl border border-slate-300 text-xs font-mono text-slate-600"
+                  />
+                </div>
               </div>
+
             </div>
           </div>
         )}
