@@ -129,7 +129,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium">
           <Link href="/" className="hover:text-amber-400 transition-colors">
             Home
           </Link>
@@ -188,11 +188,11 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* CTA Button with yellow background, strong contrast, and hover animations */}
-        <div className="hidden sm:flex items-center gap-3">
+        {/* CTA Button shifted to far right with margin-left auto & ample breathing room */}
+        <div className="hidden sm:flex items-center ml-auto lg:ml-8 pl-4">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 bg-[#F9CB05] hover:bg-[#ffe14d] text-[#04122B] font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md hover:shadow-xl hover:shadow-amber-400/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 border border-amber-300"
+            className="inline-flex items-center gap-2 bg-[#F9CB05] hover:bg-[#ffe14d] text-[#04122B] font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md hover:shadow-xl hover:shadow-amber-400/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 border border-amber-300 shrink-0"
           >
             <ShieldCheck className="w-4 h-4 text-[#04122B]" />
             <span>Get Free Consultation</span>

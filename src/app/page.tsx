@@ -18,7 +18,6 @@ import {
   Store,
   FileCheck2,
   Clock,
-  Sparkles,
   Send
 } from "lucide-react";
 import {
@@ -162,7 +161,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left hero-animate-fade-up">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F172A] border border-amber-400/40 text-amber-400 text-xs sm:text-sm font-semibold tracking-wide">
-                <Sparkles className="w-4 h-4 text-amber-400" />
+                <ShieldCheck className="w-4 h-4 text-amber-400" />
                 <span>{hero.badge || cmsData.company.tagline}</span>
               </div>
 
@@ -566,7 +565,7 @@ export default function HomePage() {
 
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-20">
             <span className="text-xs font-black tracking-widest text-blue-900 uppercase bg-blue-50 px-4 py-1.5 rounded-full border border-blue-200 shadow-sm inline-flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
               <span>Step-by-Step Execution</span>
             </span>
             <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
