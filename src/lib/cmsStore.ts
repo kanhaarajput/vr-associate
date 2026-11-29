@@ -1,74 +1,22 @@
 import fs from "fs";
 import path from "path";
-import { COMPANY_DETAILS, SERVICES, WHY_CHOOSE_US, WORK_PROCESS } from "@/data/company";
 import { getCMSContent, upsertCMSContent, getEnquiries } from "./db";
+import {
+  CMSHero,
+  CMSFooter,
+  CMSSocialLinks,
+  CMSCompany,
+  CMSData,
+  DEFAULT_HERO,
+  DEFAULT_FOOTER,
+  DEFAULT_SOCIALS,
+  getInitialCMSData,
+} from "./cmsTypes";
 
-export interface CMSHero {
-  badge: string;
-  titlePart1: string;
-  titleHighlight: string;
-  subtitle: string;
-  points: string[];
-  ctaPrimaryText: string;
-  ctaSecondaryText: string;
-}
-
-export interface CMSCompany {
-  name: string;
-  category: string;
-  tagline: string;
-  headline: string;
-  subheadline: string;
-  phones: Array<{ display: string; raw: string; whatsapp: string }>;
-  email: string;
-  disclaimer: string;
-  hero?: CMSHero;
-}
-
-export interface CMSData {
-  company: CMSCompany;
-  services: typeof SERVICES;
-  whyChooseUs: typeof WHY_CHOOSE_US;
-  workProcess: typeof WORK_PROCESS;
-  leads: Array<{
-    id: string;
-    name: string;
-    phone: string;
-    email: string;
-    service: string;
-    message: string;
-    createdAt: string;
-  }>;
-}
+export type { CMSHero, CMSFooter, CMSSocialLinks, CMSCompany, CMSData };
+export { DEFAULT_HERO, DEFAULT_FOOTER, DEFAULT_SOCIALS, getInitialCMSData };
 
 const DATA_FILE = path.join(process.cwd(), "cms-data.json");
-
-export const DEFAULT_HERO: CMSHero = {
-  badge: "Your Trusted Compliance Partner for Businesses",
-  titlePart1: "Compliance Made Simple.",
-  titleHighlight: "Business Made Stronger.",
-  subtitle: "Complete business registration, labour law and compliance solutions under one roof. We help enterprises manage their statutory responsibilities with professional guidance and timely assistance.",
-  points: [
-    "EPFO & ESIC Management",
-    "Payroll & Labour Laws",
-    "GST & All Business Licences"
-  ],
-  ctaPrimaryText: "Get Free Consultation",
-  ctaSecondaryText: "Explore Our Services"
-};
-
-export function getInitialCMSData(): CMSData {
-  return {
-    company: {
-      ...COMPANY_DETAILS,
-      hero: DEFAULT_HERO,
-    },
-    services: SERVICES,
-    whyChooseUs: WHY_CHOOSE_US,
-    workProcess: WORK_PROCESS,
-    leads: [],
-  };
-}
 
 // 1. Fetch CMS data (Attempts Supabase DB first, falls back to local file)
 export async function fetchCMSData(): Promise<CMSData> {
@@ -88,7 +36,7 @@ export async function fetchCMSData(): Promise<CMSData> {
         createdAt: l.created_at || l.createdAt || new Date().toISOString(),
       }));
 
-      // Extract hero either from dbData.hero (if jsonb/object) or fallback to local/defaults
+      // Extract hero
       const heroData: CMSHero = dbData.hero && typeof dbData.hero === "object"
         ? {
             badge: dbData.hero.badge || DEFAULT_HERO.badge,
@@ -103,6 +51,24 @@ export async function fetchCMSData(): Promise<CMSData> {
           }
         : local.company.hero || DEFAULT_HERO;
 
+      // Extract footer
+      const footerData: CMSFooter = dbData.footer && typeof dbData.footer === "object"
+        ? {
+            tagline: dbData.footer.tagline || DEFAULT_FOOTER.tagline,
+            badgeText: dbData.footer.badgeText || DEFAULT_FOOTER.badgeText,
+            copyrightText: dbData.footer.copyrightText || DEFAULT_FOOTER.copyrightText,
+            disclaimer: dbData.footer.disclaimer || DEFAULT_FOOTER.disclaimer,
+          }
+        : local.company.footer || DEFAULT_FOOTER;
+
+      // Extract socials
+      const socialsData: CMSSocialLinks = dbData.socials && typeof dbData.socials === "object"
+        ? {
+            instagram: dbData.socials.instagram || DEFAULT_SOCIALS.instagram,
+            facebook: dbData.socials.facebook || DEFAULT_SOCIALS.facebook,
+          }
+        : local.company.socials || DEFAULT_SOCIALS;
+
       return {
         company: {
           name: dbData.company_name || local.company.name,
@@ -114,6 +80,8 @@ export async function fetchCMSData(): Promise<CMSData> {
           email: dbData.email || local.company.email,
           disclaimer: dbData.disclaimer || local.company.disclaimer,
           hero: heroData,
+          footer: footerData,
+          socials: socialsData,
         },
         services: Array.isArray(dbData.services) && dbData.services.length > 0 ? dbData.services : local.services,
         whyChooseUs: Array.isArray(dbData.why_choose) && dbData.why_choose.length > 0 ? dbData.why_choose : local.whyChooseUs,
@@ -157,6 +125,8 @@ export async function persistCMSData(data: CMSData): Promise<boolean> {
       why_choose: data.whyChooseUs,
       process_steps: data.workProcess,
       hero: data.company.hero || DEFAULT_HERO,
+      footer: data.company.footer || DEFAULT_FOOTER,
+      socials: data.company.socials || DEFAULT_SOCIALS,
       updated_at: new Date().toISOString(),
     });
     return true;
@@ -172,8 +142,10 @@ export function readCMSDataLocal(): CMSData {
     if (fs.existsSync(DATA_FILE)) {
       const content = fs.readFileSync(DATA_FILE, "utf-8");
       const parsed = JSON.parse(content);
-      if (parsed.company && !parsed.company.hero) {
-        parsed.company.hero = DEFAULT_HERO;
+      if (parsed.company) {
+        if (!parsed.company.hero) parsed.company.hero = DEFAULT_HERO;
+        if (!parsed.company.footer) parsed.company.footer = DEFAULT_FOOTER;
+        if (!parsed.company.socials) parsed.company.socials = DEFAULT_SOCIALS;
       }
       return parsed;
     }

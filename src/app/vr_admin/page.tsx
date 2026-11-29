@@ -19,15 +19,19 @@ import {
   FileText,
   AlertCircle,
   Eye,
-  Sparkles
+  Sparkles,
+  Layout,
+  Layers
 } from "lucide-react";
-import { CMSData, DEFAULT_HERO } from "@/lib/cmsStore";
+import { CMSData, DEFAULT_HERO, DEFAULT_FOOTER, DEFAULT_SOCIALS } from "@/lib/cmsTypes";
 
 export default function AdminPanelPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [passwordInput, setPasswordInput] = useState("");
   const [authError, setAuthError] = useState("");
-  const [activeTab, setActiveTab] = useState<"company" | "hero" | "services" | "whyUs" | "process" | "leads">("company");
+  const [activeTab, setActiveTab] = useState<
+    "company" | "hero" | "services" | "whyUs" | "process" | "footer" | "leads"
+  >("company");
   const [cms, setCms] = useState<CMSData | null>(null);
   const [loading, setLoading] = useState(false);
   const [saveStatus, setSaveStatus] = useState<string>("");
@@ -71,6 +75,10 @@ export default function AdminPanelPage() {
 
       if (cmsJson.success && cmsJson.data) {
         const loadedData = cmsJson.data;
+        if (!loadedData.company.hero) loadedData.company.hero = DEFAULT_HERO;
+        if (!loadedData.company.footer) loadedData.company.footer = DEFAULT_FOOTER;
+        if (!loadedData.company.socials) loadedData.company.socials = DEFAULT_SOCIALS;
+
         if (leadsJson.success && Array.isArray(leadsJson.enquiries)) {
           loadedData.leads = leadsJson.enquiries.map((l: any) => ({
             id: l.id,
@@ -120,28 +128,29 @@ export default function AdminPanelPage() {
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-[#04122B] flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-[#061D43] border-2 border-slate-700 p-8 rounded-3xl shadow-2xl text-white">
-          <div className="flex flex-col items-center text-center mb-8">
-            <div className="relative w-24 h-24 rounded-full overflow-hidden border-4 border-amber-400 p-1 bg-black shadow-xl mb-4">
-              <Image src="/assets/logo.jpg" alt="VR Associates Logo" fill className="object-cover" />
-            </div>
-            <h1 className="text-2xl font-black tracking-wider text-white">VR ASSOCIATES</h1>
-            <p className="text-xs uppercase tracking-widest text-amber-400 font-bold mt-1">
-              CMS Admin Control Portal
+        <div className="max-w-md w-full bg-[#061D43] border border-slate-700/80 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6 text-center text-white">
+          <div className="relative w-20 h-20 mx-auto rounded-full overflow-hidden border-2 border-amber-400 bg-slate-900 shadow-lg">
+            <Image
+              src="/assets/logo.jpg"
+              alt="VR Associates Logo"
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          <div>
+            <h1 className="text-2xl font-black tracking-wide text-white">
+              VR ASSOCIATES
+            </h1>
+            <p className="text-xs text-amber-400 uppercase tracking-widest mt-1 font-semibold">
+              Management Portal
             </p>
           </div>
 
-          {authError && (
-            <div className="mb-6 p-4 rounded-xl bg-rose-950/80 border border-rose-500 text-rose-300 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
-              <span>{authError}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleLogin} className="space-y-5">
+          <form onSubmit={handleLogin} className="space-y-4 pt-2 text-left">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                Administrator Key / Password
+              <label className="block text-xs font-bold text-slate-300 uppercase mb-2">
+                Administrator Passphrase
               </label>
               <div className="relative">
                 <input
@@ -149,49 +158,56 @@ export default function AdminPanelPage() {
                   required
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
-                  placeholder="Enter administrator password..."
-                  className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-700 bg-[#04122B] text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                  placeholder="Enter administrator password"
+                  className="w-full px-4 py-3 pl-11 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                 />
-                <Lock className="w-5 h-5 text-amber-400 absolute left-3.5 top-3.5" />
+                <Lock className="w-5 h-5 text-slate-500 absolute left-3.5 top-3.5" />
               </div>
-              <p className="text-[11px] text-slate-400 mt-2">
-                Default Master Passphrase: <code className="text-amber-400 font-mono">vr@admin2026</code>
-              </p>
             </div>
+
+            {authError && (
+              <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-300 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{authError}</span>
+              </div>
+            )}
 
             <button
               type="submit"
-              className="w-full py-3.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black rounded-xl text-sm transition-all shadow-lg hover:shadow-amber-400/20"
+              className="w-full py-3.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black rounded-xl text-sm transition-all shadow-lg flex items-center justify-center gap-2"
             >
-              Unlock Admin Dashboard &rarr;
+              <ShieldCheck className="w-4 h-4 text-slate-950" />
+              <span>Unlock Admin Workspace</span>
             </button>
           </form>
 
-          <div className="mt-8 pt-6 border-t border-slate-800 text-center">
-            <Link href="/" className="text-xs text-slate-400 hover:text-amber-400 transition-colors">
-              &larr; Return to Public Website
-            </Link>
-          </div>
+          <p className="text-[11px] text-slate-500">
+            Protected endpoint for authorized VR ASSOCIATES compliance officers.
+          </p>
         </div>
       </div>
     );
   }
 
-  // Dashboard view
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-slate-900 flex flex-col">
-      {/* Top Admin Bar */}
-      <header className="bg-[#061D43] text-white border-b border-slate-800 px-6 py-4 sticky top-0 z-40 shadow-md">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+    <div className="min-h-screen bg-[#F5F7FA] text-slate-800 flex flex-col">
+      {/* Top Header */}
+      <header className="bg-[#061D43] text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-amber-400 bg-black shrink-0">
-              <Image src="/assets/logo.jpg" alt="VR Logo" fill className="object-cover" />
+            <div className="relative w-10 h-10 rounded-full overflow-hidden border border-amber-400 bg-slate-900 shrink-0">
+              <Image src="/assets/logo.jpg" alt="Logo" fill className="object-cover" />
             </div>
             <div>
-              <h1 className="text-lg font-black tracking-wider text-white">VR ASSOCIATES</h1>
-              <span className="text-[10px] text-amber-400 uppercase font-bold tracking-widest">
-                CMS Management Console (/vr_admin)
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="font-black text-base tracking-wide text-white">
+                  VR ASSOCIATES
+                </span>
+                <span className="text-[10px] bg-amber-400/20 text-amber-400 border border-amber-400/40 px-2 py-0.5 rounded-full font-bold">
+                  ADMIN v2.0
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-400">Content Management &amp; Customer CRM</p>
             </div>
           </div>
 
@@ -270,7 +286,7 @@ export default function AdminPanelPage() {
             }`}
           >
             <FileText className="w-4 h-4 text-amber-400" />
-            <span>Manage Services ({cms?.services?.length || 0})</span>
+            <span>Services ({cms?.services?.length || 0})</span>
           </button>
 
           <button
@@ -282,7 +298,7 @@ export default function AdminPanelPage() {
             }`}
           >
             <ShieldCheck className="w-4 h-4 text-amber-400" />
-            <span>Why Choose Us Carousel</span>
+            <span>Why Choose Us ({cms?.whyChooseUs?.length || 0})</span>
           </button>
 
           <button
@@ -294,7 +310,19 @@ export default function AdminPanelPage() {
             }`}
           >
             <RefreshCw className="w-4 h-4 text-amber-400" />
-            <span>Work Process Steps</span>
+            <span>Work Process ({cms?.workProcess?.length || 0})</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("footer")}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              activeTab === "footer"
+                ? "bg-[#061D43] text-white shadow-md"
+                : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200"
+            }`}
+          >
+            <Layout className="w-4 h-4 text-amber-400" />
+            <span>Footer Section</span>
           </button>
 
           <button
@@ -310,7 +338,9 @@ export default function AdminPanelPage() {
           </button>
         </div>
 
+        {/* ======================================================== */}
         {/* Tab 1: Company Profile & Contacts */}
+        {/* ======================================================== */}
         {activeTab === "company" && cms && (
           <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
             <h2 className="text-xl font-black text-[#061D43] border-b pb-3">Company Identity &amp; Contact Numbers</h2>
@@ -409,6 +439,50 @@ export default function AdminPanelPage() {
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono"
                 />
               </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Instagram Profile Link</label>
+                <input
+                  type="url"
+                  value={cms.company.socials?.instagram || ""}
+                  onChange={(e) =>
+                    setCms({
+                      ...cms,
+                      company: {
+                        ...cms.company,
+                        socials: {
+                          ...(cms.company.socials || DEFAULT_SOCIALS),
+                          instagram: e.target.value,
+                        },
+                      },
+                    })
+                  }
+                  placeholder="https://www.instagram.com/..."
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-pink-600 font-medium"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Facebook Page Link</label>
+                <input
+                  type="url"
+                  value={cms.company.socials?.facebook || ""}
+                  onChange={(e) =>
+                    setCms({
+                      ...cms,
+                      company: {
+                        ...cms.company,
+                        socials: {
+                          ...(cms.company.socials || DEFAULT_SOCIALS),
+                          facebook: e.target.value,
+                        },
+                      },
+                    })
+                  }
+                  placeholder="https://www.facebook.com/..."
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-blue-600 font-medium"
+                />
+              </div>
             </div>
 
             <div className="pt-4">
@@ -423,7 +497,9 @@ export default function AdminPanelPage() {
           </div>
         )}
 
-        {/* Tab: Hero Section Customizer */}
+        {/* ======================================================== */}
+        {/* Tab 2: Hero Section Customizer */}
+        {/* ======================================================== */}
         {activeTab === "hero" && cms && (
           <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
             <div className="border-b pb-3">
@@ -598,27 +674,30 @@ export default function AdminPanelPage() {
           </div>
         )}
 
-        {/* Tab 2: Manage Services */}
+        {/* ======================================================== */}
+        {/* Tab 3: Manage Services (Add, Edit, Delete) */}
+        {/* ======================================================== */}
         {activeTab === "services" && cms && (
           <div className="space-y-6">
-            <div className="flex justify-between items-center bg-white p-6 rounded-2xl border border-slate-200">
+            <div className="flex flex-wrap justify-between items-center bg-white p-6 rounded-2xl border border-slate-200 gap-4">
               <div>
                 <h2 className="text-xl font-black text-[#061D43]">Website Services ({cms.services.length})</h2>
-                <p className="text-xs text-slate-500">Edit titles, summaries, and key deliverable bullet points</p>
+                <p className="text-xs text-slate-500">Add, edit, or remove services displayed on the website</p>
               </div>
               <button
                 onClick={() => {
+                  const newId = `service-${Date.now()}`;
                   const newService = {
-                    id: `service-${Date.now()}`,
-                    title: "New Corporate Compliance Service",
+                    id: newId,
+                    title: "New Compliance Service",
                     category: "Consultancy",
-                    shortDesc: "Complete support and advisory for corporate statutory requirements.",
-                    points: ["Registration & Documentation", "Filing & Challan Generation", "Annual Advisory"],
+                    shortDesc: "Complete statutory documentation and advisory support for your enterprise.",
+                    points: ["Registration & KYC Verification", "Monthly Return & Challan Filing", "Statutory Compliance Audit"],
                     icon: "ShieldCheck",
                   };
                   setCms({ ...cms, services: [...cms.services, newService] });
                 }}
-                className="px-4 py-2 bg-[#061D43] hover:bg-[#0D3970] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow"
+                className="px-4 py-2.5 bg-[#061D43] hover:bg-[#0D3970] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow"
               >
                 <Plus className="w-4 h-4 text-amber-400" /> Add New Service
               </button>
@@ -626,17 +705,19 @@ export default function AdminPanelPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {cms.services.map((service, index) => (
-                <div key={service.id} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div key={service.id || index} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 relative">
                   <div className="flex justify-between items-start gap-4">
                     <span className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-black text-xs flex items-center justify-center shrink-0">
                       0{index + 1}
                     </span>
                     <button
                       onClick={() => {
-                        const updated = cms.services.filter((s) => s.id !== service.id);
-                        setCms({ ...cms, services: updated });
+                        if (confirm(`Are you sure you want to delete "${service.title}"?`)) {
+                          const updated = cms.services.filter((_, i) => i !== index);
+                          setCms({ ...cms, services: updated });
+                        }
                       }}
-                      className="text-slate-400 hover:text-rose-600 p-1"
+                      className="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition"
                       title="Delete Service"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -686,7 +767,7 @@ export default function AdminPanelPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Key Deliverables (one per line)</label>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Key Deliverables (one point per line)</label>
                     <textarea
                       rows={3}
                       value={service.points.join("\n")}
@@ -704,16 +785,51 @@ export default function AdminPanelPage() {
           </div>
         )}
 
-        {/* Tab 3: Why Choose Us Carousel */}
+        {/* ======================================================== */}
+        {/* Tab 4: Why Choose Us Carousel (Add, Edit, Delete) */}
+        {/* ======================================================== */}
         {activeTab === "whyUs" && cms && (
           <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
-            <h2 className="text-xl font-black text-[#061D43] border-b pb-3">Why Choose Us (Continuous Carousel Cards)</h2>
+            <div className="flex flex-wrap justify-between items-center border-b pb-4 gap-4">
+              <div>
+                <h2 className="text-xl font-black text-[#061D43]">Why Choose Us Carousel Cards ({cms.whyChooseUs.length})</h2>
+                <p className="text-xs text-slate-500">Edit, add or remove rotating value proposition cards</p>
+              </div>
+              <button
+                onClick={() => {
+                  const newItem = {
+                    title: "Proactive Compliance Monitoring",
+                    desc: "Continuous surveillance and automated reminder schedules protect your enterprise from compliance lapses.",
+                  };
+                  setCms({ ...cms, whyChooseUs: [...cms.whyChooseUs, newItem] });
+                }}
+                className="px-4 py-2 bg-[#061D43] hover:bg-[#0D3970] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow"
+              >
+                <Plus className="w-4 h-4 text-amber-400" /> Add New Card
+              </button>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {cms.whyChooseUs.map((item, index) => (
-                <div key={index} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                  <span className="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center">
-                    0{index + 1}
-                  </span>
+                <div key={index} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 relative">
+                  <div className="flex justify-between items-center">
+                    <span className="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center">
+                      0{index + 1}
+                    </span>
+                    <button
+                      onClick={() => {
+                        if (confirm(`Delete card "${item.title}"?`)) {
+                          const updated = cms.whyChooseUs.filter((_, i) => i !== index);
+                          setCms({ ...cms, whyChooseUs: updated });
+                        }
+                      }}
+                      className="text-slate-400 hover:text-rose-600 p-1"
+                      title="Delete card"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+
                   <div>
                     <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Headline</label>
                     <input
@@ -746,14 +862,66 @@ export default function AdminPanelPage() {
           </div>
         )}
 
-        {/* Tab 4: Work Process Steps */}
+        {/* ======================================================== */}
+        {/* Tab 5: Work Process Steps (Add, Edit, Delete) */}
+        {/* ======================================================== */}
         {activeTab === "process" && cms && (
           <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
-            <h2 className="text-xl font-black text-[#061D43] border-b pb-3">Our Work Process (5-Phase Roadmap)</h2>
+            <div className="flex flex-wrap justify-between items-center border-b pb-4 gap-4">
+              <div>
+                <h2 className="text-xl font-black text-[#061D43]">Our Work Process Steps ({cms.workProcess.length})</h2>
+                <p className="text-xs text-slate-500">Edit, add or remove sequential implementation stages</p>
+              </div>
+              <button
+                onClick={() => {
+                  const nextNum = cms.workProcess.length + 1;
+                  const stepStr = nextNum < 10 ? `0${nextNum}` : `${nextNum}`;
+                  const newStep = {
+                    step: stepStr,
+                    title: "Regulatory Audit & Review",
+                    desc: "Periodic health audits and documentation verification to ensure sustained adherence.",
+                  };
+                  setCms({ ...cms, workProcess: [...cms.workProcess, newStep] });
+                }}
+                className="px-4 py-2 bg-[#061D43] hover:bg-[#0D3970] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow"
+              >
+                <Plus className="w-4 h-4 text-amber-400" /> Add Next Stage
+              </button>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
               {cms.workProcess.map((proc, index) => (
-                <div key={proc.step} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                  <div className="text-2xl font-black text-[#061D43] font-mono">{proc.step}</div>
+                <div key={index} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 relative">
+                  <div className="flex justify-between items-center">
+                    <span className="text-xl font-black text-[#061D43] font-mono">{proc.step}</span>
+                    <button
+                      onClick={() => {
+                        if (confirm(`Delete stage "${proc.title}"?`)) {
+                          const updated = cms.workProcess.filter((_, i) => i !== index);
+                          setCms({ ...cms, workProcess: updated });
+                        }
+                      }}
+                      className="text-slate-400 hover:text-rose-600 p-1"
+                      title="Delete step"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Stage Number</label>
+                    <input
+                      type="text"
+                      value={proc.step}
+                      onChange={(e) => {
+                        const updated = [...cms.workProcess];
+                        updated[index].step = e.target.value;
+                        setCms({ ...cms, workProcess: updated });
+                      }}
+                      className="w-full px-2 py-1 rounded border border-slate-300 text-xs font-mono font-bold"
+                    />
+                  </div>
+
                   <div>
                     <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">Stage Title</label>
                     <input
@@ -764,7 +932,7 @@ export default function AdminPanelPage() {
                         updated[index].title = e.target.value;
                         setCms({ ...cms, workProcess: updated });
                       }}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold text-[#061D43]"
+                      className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-[#061D43]"
                     />
                   </div>
                   <div>
@@ -786,7 +954,110 @@ export default function AdminPanelPage() {
           </div>
         )}
 
-        {/* Tab 5: Client Consultation Leads */}
+        {/* ======================================================== */}
+        {/* Tab 6: Footer Customizer */}
+        {/* ======================================================== */}
+        {activeTab === "footer" && cms && (
+          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
+            <div className="border-b pb-3">
+              <h2 className="text-xl font-black text-[#061D43]">Footer Section Content</h2>
+              <p className="text-xs text-slate-500">Edit the bottom branding tagline, inquiry status badge, copyright line, and legal disclaimer</p>
+            </div>
+
+            <div className="space-y-5">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Footer Brand Tagline / Summary</label>
+                <textarea
+                  rows={2}
+                  value={cms.company.footer?.tagline || ""}
+                  onChange={(e) =>
+                    setCms({
+                      ...cms,
+                      company: {
+                        ...cms.company,
+                        footer: {
+                          ...(cms.company.footer || DEFAULT_FOOTER),
+                          tagline: e.target.value,
+                        },
+                      },
+                    })
+                  }
+                  placeholder="Your trusted partner for end-to-end statutory business compliance..."
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm leading-relaxed"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Status Badge Text</label>
+                <input
+                  type="text"
+                  value={cms.company.footer?.badgeText || ""}
+                  onChange={(e) =>
+                    setCms({
+                      ...cms,
+                      company: {
+                        ...cms.company,
+                        footer: {
+                          ...(cms.company.footer || DEFAULT_FOOTER),
+                          badgeText: e.target.value,
+                        },
+                      },
+                    })
+                  }
+                  placeholder="e.g. Accepting New Inquiries"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Copyright Secondary Text</label>
+                <input
+                  type="text"
+                  value={cms.company.footer?.copyrightText || ""}
+                  onChange={(e) =>
+                    setCms({
+                      ...cms,
+                      company: {
+                        ...cms.company,
+                        footer: {
+                          ...(cms.company.footer || DEFAULT_FOOTER),
+                          copyrightText: e.target.value,
+                        },
+                      },
+                    })
+                  }
+                  placeholder="e.g. All rights reserved. Dedicated to corporate legal adherence & statutory precision."
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Footer Legal Disclaimer</label>
+                <textarea
+                  rows={3}
+                  value={cms.company.footer?.disclaimer || ""}
+                  onChange={(e) =>
+                    setCms({
+                      ...cms,
+                      company: {
+                        ...cms.company,
+                        footer: {
+                          ...(cms.company.footer || DEFAULT_FOOTER),
+                          disclaimer: e.target.value,
+                        },
+                      },
+                    })
+                  }
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-600"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ======================================================== */}
+        {/* Tab 7: Client Consultation Leads */}
+        {/* ======================================================== */}
         {activeTab === "leads" && cms && (
           <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
             <div className="flex justify-between items-center border-b pb-4">
