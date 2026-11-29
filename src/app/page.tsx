@@ -136,21 +136,21 @@ export default function HomePage() {
       {/* ======================================================== */}
       {/* 1. HERO SECTION WITH CINEMATIC BACKGROUND VIDEO */}
       {/* ======================================================== */}
-      <section className="relative text-white pt-16 pb-24 lg:pt-20 lg:pb-32 border-b border-slate-800 overflow-hidden">
-        {/* Background Cinematic Video - Clear & High Visibility */}
+      <section className="relative text-white pt-16 pb-24 lg:pt-20 lg:pb-32 border-b border-slate-900/80 overflow-hidden bg-slate-950">
+        {/* Background Cinematic Video - Perfectly Balanced Color Vibrancy */}
         <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
           <video
             autoPlay
             loop
             muted
             playsInline
-            className="w-full h-full object-cover object-center opacity-85"
+            className="w-full h-full object-cover object-center opacity-90 scale-[1.02]"
           >
             <source src="/assets/hero-bg.mp4" type="video/mp4" />
           </video>
-          {/* Subtle vignette so video colors shine through with clear text contrast */}
-          <div className="absolute inset-0 bg-black/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#061D43]/70 via-transparent to-black/25" />
+          {/* Subtle cinematic gradient lens ensuring harmonious deep tones without washing out colors */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/40 to-slate-950/65" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30" />
         </div>
 
         {/* Animated Floating Bubbles */}
@@ -229,67 +229,85 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Hero Visual with VR Associates Logo Emblem */}
+            {/* Right Column: Premium Luxury Glassmorphic Visual Card */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-md bg-[#0F172A] p-7 rounded-3xl border border-slate-700/80 shadow-2xl hover:border-amber-400 hover:shadow-amber-400/20 hover:-translate-y-1 transition-all duration-300 group">
+              <div className="relative w-full max-w-md backdrop-blur-xl bg-slate-950/60 p-7 rounded-3xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.6)] hover:border-amber-400/80 hover:shadow-[0_20px_60px_rgba(249,203,5,0.25)] hover:-translate-y-1.5 transition-all duration-500 group overflow-hidden">
+                
+                {/* Subtle Ambient Radial Glow Inside Card */}
+                <div className="absolute -top-20 -right-20 w-48 h-48 bg-amber-400/15 rounded-full blur-2xl pointer-events-none group-hover:bg-amber-400/25 transition-all duration-500" />
+                <div className="absolute -bottom-20 -left-20 w-48 h-48 bg-blue-600/20 rounded-full blur-2xl pointer-events-none" />
 
-                {/* Visual Emblem Centerpiece with click-to-preview and hover animation */}
+                {/* Top Status Header */}
+                <div className="flex items-center justify-between pb-5 border-b border-white/10 relative z-10">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse" />
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-200">
+                      Corporate Advisory
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-full border border-amber-400/30">
+                    Govt Certified
+                  </span>
+                </div>
+
+                {/* Visual Emblem Centerpiece */}
                 <div
                   onClick={() => setLogoModalOpen(true)}
-                  className="flex flex-col items-center text-center pb-6 border-b border-slate-800 cursor-pointer"
+                  className="flex flex-col items-center text-center py-6 cursor-pointer relative z-10"
                   title="Click to view full VR emblem"
                 >
-                  <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-amber-400 shadow-2xl bg-black group-hover:scale-105 group-hover:border-amber-300 group-hover:shadow-amber-400/40 transition-all duration-300">
-                    <Image
-                      src="/assets/logo.jpg"
-                      alt="VR Associates Metallic Emblem"
-                      fill
-                      className="object-cover"
-                      priority
-                    />
+                  <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-[3px] bg-gradient-to-tr from-amber-500 via-white/80 to-amber-300 shadow-[0_0_30px_rgba(249,203,5,0.35)] group-hover:scale-105 group-hover:shadow-[0_0_45px_rgba(249,203,5,0.6)] transition-all duration-500">
+                    <div className="relative w-full h-full rounded-full overflow-hidden bg-slate-950">
+                      <Image
+                        src="/assets/logo.jpg"
+                        alt="VR Associates Metallic Emblem"
+                        fill
+                        className="object-cover"
+                        priority
+                      />
+                    </div>
                   </div>
-                  <h2 className="mt-4 text-2xl font-black tracking-wider text-white group-hover:text-amber-400 transition-colors">
+
+                  <h2 className="mt-4 text-2xl font-black tracking-wider text-white group-hover:text-amber-400 transition-colors drop-shadow-md">
                     {cmsData.company.name}
                   </h2>
-                  <p className="text-xs uppercase tracking-widest text-amber-400 font-bold mt-1">
+                  <p className="text-xs uppercase tracking-widest text-amber-400 font-extrabold mt-1">
                     {cmsData.company.category}
                   </p>
-                  <span className="text-[11px] text-slate-400 mt-2 bg-slate-800/80 px-3 py-0.5 rounded-full border border-slate-700 group-hover:text-amber-400 group-hover:border-amber-400/50 transition-all flex items-center gap-1">
+                  <span className="text-[10px] font-semibold text-slate-300 mt-2 bg-white/10 hover:bg-white/20 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/20 transition-all flex items-center gap-1.5 shadow-sm">
                     🔍 Click emblem to enlarge
                   </span>
                 </div>
 
-                {/* Quick Service Highlights */}
-                <div className="mt-6 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-slate-300 font-bold px-1">
-                    <span>COMPLETE SOLUTION</span>
-                    <span className="text-amber-400">UNDER ONE ROOF</span>
+                {/* Quick Service Highlights Pills */}
+                <div className="pt-4 border-t border-white/10 space-y-3 relative z-10">
+                  <div className="flex items-center justify-between text-[11px] text-slate-300 font-extrabold px-1">
+                    <span>KEY DISCIPLINES</span>
+                    <span className="text-amber-400">ALL-IN-ONE DESK</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     {cmsData.services.slice(0, 4).map((srv) => (
-                      <a
+                      <Link
                         key={srv.id}
-                        href={`#${srv.id}`}
-                        className="p-3 bg-[#1E293B] hover:bg-[#334155] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all"
+                        href={`/services#${srv.id}`}
+                        className="p-2.5 bg-white/5 hover:bg-amber-400/20 backdrop-blur-md rounded-xl border border-white/10 hover:border-amber-400 text-slate-200 hover:text-white flex items-center gap-2 transition-all group/item shadow-sm"
                       >
-                        <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span className="text-slate-200 font-medium truncate">{srv.title}</span>
-                      </a>
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 group-hover/item:scale-125 transition-transform" />
+                        <span className="font-semibold truncate text-[11px]">{srv.title}</span>
+                      </Link>
                     ))}
                   </div>
                 </div>
 
                 {/* Poster reference link button */}
-                <div className="mt-6 pt-4 border-t border-slate-800 text-center">
-                  <a
-                    href="/assets/services-poster.jpg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-amber-400 hover:text-amber-300 font-medium inline-flex items-center gap-1.5"
+                <div className="mt-5 pt-3 border-t border-white/10 text-center relative z-10">
+                  <Link
+                    href="/services-poster"
+                    className="text-xs text-amber-400 hover:text-amber-300 font-bold inline-flex items-center gap-1.5 transition hover:translate-x-1 duration-200"
                   >
-                    <span>Click to view official service brochure &rarr;</span>
-                  </a>
+                    <span>View Official Statutory Services Poster &rarr;</span>
+                  </Link>
                 </div>
 
               </div>
