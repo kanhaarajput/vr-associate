@@ -42,7 +42,7 @@ export default function Navbar() {
   const services = navData.services;
 
   return (
-    <header className="sticky top-0 z-50 bg-[#061D43]/95 backdrop-blur-md border-b border-slate-800 shadow-lg text-white transition-all duration-300">
+    <header className="sticky top-0 z-50 bg-[#061D43]/95 backdrop-blur-md border-b border-slate-800 shadow-lg text-white transition-all duration-300 hero-animate-slide-down">
       {/* Top micro bar for quick contacts */}
       <div className="bg-white text-slate-800 text-xs py-2 px-4 sm:px-8 border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">

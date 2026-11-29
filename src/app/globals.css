@@ -93,6 +93,100 @@ body {
   }
 }
 
-.glow-pulse {
-  animation: glowPulse 4s ease-in-out infinite;
+/* ======================================================== */
+/* PREMIUM CINEMATIC PRELOADER ANIMATIONS */
+/* ======================================================== */
+
+@keyframes preloaderSilverSweep {
+  0% {
+    transform: translateX(-150%) rotate(25deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(250%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.preloader-silver-sweep {
+  animation: preloaderSilverSweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes preloaderRotateRing {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.preloader-rotate-ring {
+  animation: preloaderRotateRing 3s linear infinite;
+}
+
+@keyframes preloaderGoldGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 12px rgba(249, 203, 5, 0.45)) drop-shadow(0 0 25px rgba(249, 203, 5, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 24px rgba(249, 203, 5, 0.85)) drop-shadow(0 0 45px rgba(249, 203, 5, 0.4));
+  }
+}
+
+.preloader-gold-glow {
+  animation: preloaderGoldGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes preloaderLetterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.preloader-letter-reveal {
+  animation: preloaderLetterReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate-fade-up {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate-slide-down {
+  animation: heroSlideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

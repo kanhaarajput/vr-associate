@@ -143,7 +143,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
             {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div className="lg:col-span-7 space-y-6 text-center lg:text-left hero-animate-fade-up">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F172A] border border-amber-400/40 text-amber-400 text-xs sm:text-sm font-semibold tracking-wide">
                 <Sparkles className="w-4 h-4 text-amber-400" />
@@ -177,7 +177,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
                 <a
                   href="#contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 text-[#04122B] font-extrabold px-7 py-3.5 rounded-xl text-base shadow-lg transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 text-[#04122B] font-extrabold px-7 py-3.5 rounded-xl text-base shadow-lg hover:scale-105 active:scale-95 transition-all duration-300"
                 >
                   <ShieldCheck className="w-5 h-5 text-[#04122B]" />
                   <span>{hero.ctaPrimaryText || "Get Free Consultation"}</span>
@@ -185,7 +185,7 @@ export default function HomePage() {
 
                 <a
                   href="#services"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#334155] hover:bg-[#0f4487] border border-slate-700 text-white font-semibold px-6 py-3.5 rounded-xl text-base transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#334155] hover:bg-[#0f4487] border border-slate-700 text-white font-semibold px-6 py-3.5 rounded-xl text-base hover:scale-105 active:scale-95 transition-all duration-300"
                 >
                   <span>{hero.ctaSecondaryText || "Explore Our Services"}</span>
                   <ArrowRight className="w-4 h-4 text-amber-400" />
