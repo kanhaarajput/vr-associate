@@ -18,7 +18,20 @@
       }
     ],
     "email": "vrassociates8899@gmail.com",
-    "disclaimer": "Disclaimer: The information provided on this website is for general informational purposes only and does not constitute formal legal advice. Requirements and procedures may vary based on business nature and state jurisdictions."
+    "disclaimer": "Disclaimer: The information provided on this website is for general informational purposes only and does not constitute formal legal advice. Requirements and procedures may vary based on business nature and state jurisdictions.",
+    "hero": {
+      "badge": "Your Trusted Compliance Partner for Businesses",
+      "titlePart1": "Compliance Made Simple.",
+      "titleHighlight": "Business Made Stronger.",
+      "subtitle": "Complete business registration, labour law and compliance solutions under one roof. We help enterprises manage their statutory responsibilities with professional guidance and timely assistance.",
+      "points": [
+        "EPFO & ESIC Management",
+        "Payroll & Labour Laws",
+        "GST & All Business Licences"
+      ],
+      "ctaPrimaryText": "Get Free Consultation",
+      "ctaSecondaryText": "Explore Our Services"
+    }
   },
   "services": [
     {

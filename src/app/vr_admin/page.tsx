@@ -18,15 +18,16 @@ import {
   Briefcase,
   FileText,
   AlertCircle,
-  Eye
+  Eye,
+  Sparkles
 } from "lucide-react";
-import { CMSData } from "@/lib/cmsStore";
+import { CMSData, DEFAULT_HERO } from "@/lib/cmsStore";
 
 export default function AdminPanelPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [passwordInput, setPasswordInput] = useState("");
   const [authError, setAuthError] = useState("");
-  const [activeTab, setActiveTab] = useState<"company" | "services" | "whyUs" | "process" | "leads">("company");
+  const [activeTab, setActiveTab] = useState<"company" | "hero" | "services" | "whyUs" | "process" | "leads">("company");
   const [cms, setCms] = useState<CMSData | null>(null);
   const [loading, setLoading] = useState(false);
   const [saveStatus, setSaveStatus] = useState<string>("");
@@ -245,7 +246,19 @@ export default function AdminPanelPage() {
             }`}
           >
             <Briefcase className="w-4 h-4 text-amber-400" />
-            <span>Company Info &amp; Contacts</span>
+            <span>Company Profile</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("hero")}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              activeTab === "hero"
+                ? "bg-[#061D43] text-white shadow-md"
+                : "bg-white text-slate-700 hover:bg-slate-200 border border-slate-200"
+            }`}
+          >
+            <Sparkles className="w-4 h-4 text-amber-400" />
+            <span>Hero Section</span>
           </button>
 
           <button
@@ -324,7 +337,7 @@ export default function AdminPanelPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Hero Main Headline</label>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">About Section Headline</label>
                 <input
                   type="text"
                   value={cms.company.headline}
@@ -334,11 +347,11 @@ export default function AdminPanelPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Hero Sub-headline</label>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Company Motto / Tagline</label>
                 <input
                   type="text"
-                  value={cms.company.subheadline}
-                  onChange={(e) => setCms({ ...cms, company: { ...cms.company, subheadline: e.target.value } })}
+                  value={cms.company.tagline}
+                  onChange={(e) => setCms({ ...cms, company: { ...cms.company, tagline: e.target.value } })}
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
                 />
               </div>
@@ -361,6 +374,7 @@ export default function AdminPanelPage() {
                   onChange={(e) => {
                     const updatedPhones = [...cms.company.phones];
                     updatedPhones[0].display = e.target.value;
+                    updatedPhones[0].raw = e.target.value.replace(/[^0-9]/g, "");
                     setCms({ ...cms, company: { ...cms.company, phones: updatedPhones } });
                   }}
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
@@ -375,6 +389,7 @@ export default function AdminPanelPage() {
                   onChange={(e) => {
                     const updatedPhones = [...cms.company.phones];
                     updatedPhones[1].display = e.target.value;
+                    updatedPhones[1].raw = e.target.value.replace(/[^0-9]/g, "");
                     setCms({ ...cms, company: { ...cms.company, phones: updatedPhones } });
                   }}
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"
@@ -382,13 +397,13 @@ export default function AdminPanelPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp Chat Number</label>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp Chat Number (Digits with Country Code)</label>
                 <input
                   type="text"
                   value={cms.company.phones[0].whatsapp}
                   onChange={(e) => {
                     const updatedPhones = [...cms.company.phones];
-                    updatedPhones[0].whatsapp = e.target.value;
+                    updatedPhones[0].whatsapp = e.target.value.replace(/[^0-9]/g, "");
                     setCms({ ...cms, company: { ...cms.company, phones: updatedPhones } });
                   }}
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono"
@@ -404,6 +419,181 @@ export default function AdminPanelPage() {
                 onChange={(e) => setCms({ ...cms, company: { ...cms.company, disclaimer: e.target.value } })}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-600"
               />
+            </div>
+          </div>
+        )}
+
+        {/* Tab: Hero Section Customizer */}
+        {activeTab === "hero" && cms && (
+          <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm space-y-6">
+            <div className="border-b pb-3">
+              <h2 className="text-xl font-black text-[#061D43]">Hero Section Content &amp; Headlines</h2>
+              <p className="text-xs text-slate-500">Edit the top header banner, badges, main headline, description, and call-to-actions</p>
+            </div>
+
+            <div className="space-y-5">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Top Badge Text</label>
+                <input
+                  type="text"
+                  value={cms.company.hero?.badge || ""}
+                  onChange={(e) =>
+                    setCms({
+                      ...cms,
+                      company: {
+                        ...cms.company,
+                        hero: {
+                          ...(cms.company.hero || DEFAULT_HERO),
+                          badge: e.target.value,
+                        },
+                      },
+                    })
+                  }
+                  placeholder="e.g. Your Trusted Compliance Partner for Businesses"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Main Headline (Part 1 - White)</label>
+                  <input
+                    type="text"
+                    value={cms.company.hero?.titlePart1 || ""}
+                    onChange={(e) =>
+                      setCms({
+                        ...cms,
+                        company: {
+                          ...cms.company,
+                          hero: {
+                            ...(cms.company.hero || DEFAULT_HERO),
+                            titlePart1: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    placeholder="e.g. Compliance Made Simple."
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-[#061D43]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Main Headline (Highlight - Amber Yellow)</label>
+                  <input
+                    type="text"
+                    value={cms.company.hero?.titleHighlight || ""}
+                    onChange={(e) =>
+                      setCms({
+                        ...cms,
+                        company: {
+                          ...cms.company,
+                          hero: {
+                            ...(cms.company.hero || DEFAULT_HERO),
+                            titleHighlight: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    placeholder="e.g. Business Made Stronger."
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-amber-600"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Hero Subtitle / Supporting Paragraph</label>
+                <textarea
+                  rows={3}
+                  value={cms.company.hero?.subtitle || ""}
+                  onChange={(e) =>
+                    setCms({
+                      ...cms,
+                      company: {
+                        ...cms.company,
+                        hero: {
+                          ...(cms.company.hero || DEFAULT_HERO),
+                          subtitle: e.target.value,
+                        },
+                      },
+                    })
+                  }
+                  placeholder="Supporting descriptive paragraph under the main headline"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm leading-relaxed"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Checklist Bullet Points</label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {[0, 1, 2].map((i) => (
+                    <input
+                      key={i}
+                      type="text"
+                      value={cms.company.hero?.points?.[i] || ""}
+                      onChange={(e) => {
+                        const pts = [...(cms.company.hero?.points || DEFAULT_HERO.points)];
+                        pts[i] = e.target.value;
+                        setCms({
+                          ...cms,
+                          company: {
+                            ...cms.company,
+                            hero: {
+                              ...(cms.company.hero || DEFAULT_HERO),
+                              points: pts,
+                            },
+                          },
+                        });
+                      }}
+                      className="px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium"
+                      placeholder={`Bullet point ${i + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Primary Button Text (Consultation)</label>
+                  <input
+                    type="text"
+                    value={cms.company.hero?.ctaPrimaryText || ""}
+                    onChange={(e) =>
+                      setCms({
+                        ...cms,
+                        company: {
+                          ...cms.company,
+                          hero: {
+                            ...(cms.company.hero || DEFAULT_HERO),
+                            ctaPrimaryText: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Secondary Button Text (Services)</label>
+                  <input
+                    type="text"
+                    value={cms.company.hero?.ctaSecondaryText || ""}
+                    onChange={(e) =>
+                      setCms({
+                        ...cms,
+                        company: {
+                          ...cms.company,
+                          hero: {
+                            ...(cms.company.hero || DEFAULT_HERO),
+                            ctaSecondaryText: e.target.value,
+                          },
+                        },
+                      })
+                    }
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         )}

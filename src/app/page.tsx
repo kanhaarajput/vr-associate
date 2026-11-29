@@ -19,7 +19,6 @@ import {
   FileCheck2,
   Clock,
   Sparkles,
-  Award,
   Send
 } from "lucide-react";
 import {
@@ -28,6 +27,7 @@ import {
   WHY_CHOOSE_US,
   WORK_PROCESS
 } from "@/data/company";
+import { DEFAULT_HERO } from "@/lib/cmsStore";
 import FloatingBubbles from "@/components/FloatingBubbles";
 import WhyChooseCarousel from "@/components/WhyChooseCarousel";
 
@@ -55,7 +55,10 @@ const getServiceIcon = (iconName: string) => {
 
 export default function HomePage() {
   const [cmsData, setCmsData] = useState({
-    company: COMPANY_DETAILS,
+    company: {
+      ...COMPANY_DETAILS,
+      hero: DEFAULT_HERO,
+    },
     services: SERVICES,
     whyChooseUs: WHY_CHOOSE_US,
     workProcess: WORK_PROCESS,
@@ -72,21 +75,28 @@ export default function HomePage() {
   const [logoModalOpen, setLogoModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Sync live dynamic content from CMS store
+  // Sync live dynamic content from CMS store (Supabase or local JSON cache)
   useEffect(() => {
-    fetch("/api/cms")
+    fetch("/api/cms", { cache: "no-store" })
       .then((res) => res.json())
       .then((json) => {
         if (json.success && json.data) {
           setCmsData({
-            company: json.data.company || COMPANY_DETAILS,
-            services: json.data.services || SERVICES,
-            whyChooseUs: json.data.whyChooseUs || WHY_CHOOSE_US,
-            workProcess: json.data.workProcess || WORK_PROCESS,
+            company: {
+              ...COMPANY_DETAILS,
+              ...json.data.company,
+              hero: {
+                ...DEFAULT_HERO,
+                ...(json.data.company?.hero || {})
+              }
+            },
+            services: Array.isArray(json.data.services) && json.data.services.length > 0 ? json.data.services : SERVICES,
+            whyChooseUs: Array.isArray(json.data.whyChooseUs) && json.data.whyChooseUs.length > 0 ? json.data.whyChooseUs : WHY_CHOOSE_US,
+            workProcess: Array.isArray(json.data.workProcess) && json.data.workProcess.length > 0 ? json.data.workProcess : WORK_PROCESS,
           });
         }
       })
-      .catch((err) => console.log("Using initial data:", err));
+      .catch((err) => console.log("Using initial fallback data:", err));
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -106,6 +116,10 @@ export default function HomePage() {
     }
   };
 
+  const primaryPhone = cmsData.company.phones?.[0] || COMPANY_DETAILS.phones[0];
+  const secondaryPhone = cmsData.company.phones?.[1] || COMPANY_DETAILS.phones[1];
+  const hero = cmsData.company.hero || DEFAULT_HERO;
+
   return (
     <div className="flex flex-col">
       {/* ======================================================== */}
@@ -122,36 +136,30 @@ export default function HomePage() {
               {/* Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F172A] border border-amber-400/40 text-amber-400 text-xs sm:text-sm font-semibold tracking-wide">
                 <Sparkles className="w-4 h-4 text-amber-400" />
-                <span>Your Trusted Compliance Partner for Businesses</span>
+                <span>{hero.badge || cmsData.company.tagline}</span>
               </div>
 
               {/* Main Headline */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-white">
-                Compliance Made Simple.{" "}
+                {hero.titlePart1 || "Compliance Made Simple."}{" "}
                 <span className="text-amber-400">
-                  Business Made Stronger.
+                  {hero.titleHighlight || "Business Made Stronger."}
                 </span>
               </h1>
 
               {/* Supporting Copy */}
               <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                Complete business registration, labour law and compliance solutions under one roof. We help enterprises manage their statutory responsibilities with professional guidance and timely assistance.
+                {hero.subtitle || cmsData.company.subheadline}
               </p>
 
               {/* Key Highlights bullet points */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs sm:text-sm text-slate-200 font-medium">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>EPFO &amp; ESIC Management</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Payroll &amp; Labour Laws</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>GST &amp; All Business Licences</span>
-                </div>
+                {(hero.points && hero.points.length > 0 ? hero.points : DEFAULT_HERO.points).map((pt, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
+                    <span>{pt}</span>
+                  </div>
+                ))}
               </div>
 
               {/* Call to Actions */}
@@ -161,14 +169,14 @@ export default function HomePage() {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 text-[#04122B] font-extrabold px-7 py-3.5 rounded-xl text-base shadow-lg transition-all"
                 >
                   <ShieldCheck className="w-5 h-5 text-[#04122B]" />
-                  <span>Get Free Consultation</span>
+                  <span>{hero.ctaPrimaryText || "Get Free Consultation"}</span>
                 </a>
 
                 <a
                   href="#services"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#334155] hover:bg-[#0f4487] border border-slate-700 text-white font-semibold px-6 py-3.5 rounded-xl text-base transition-all"
                 >
-                  <span>Explore Our Services</span>
+                  <span>{hero.ctaSecondaryText || "Explore Our Services"}</span>
                   <ArrowRight className="w-4 h-4 text-amber-400" />
                 </a>
               </div>
@@ -177,14 +185,14 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3 text-xs text-slate-300">
                 <span>Immediate Inquiry:</span>
                 <a
-                  href={`tel:${COMPANY_DETAILS.phones[0].raw}`}
+                  href={`tel:${primaryPhone.raw}`}
                   className="text-amber-400 hover:text-amber-300 font-bold transition"
                 >
-                  📞 {COMPANY_DETAILS.phones[0].display}
+                  📞 {primaryPhone.display}
                 </a>
                 <span>•</span>
                 <a
-                  href={`https://wa.me/${COMPANY_DETAILS.phones[0].whatsapp}?text=Hello%20VR%20Associates`}
+                  href={`https://wa.me/${primaryPhone.whatsapp}?text=Hello%20VR%20Associates`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-emerald-400 hover:text-emerald-300 font-bold transition"
@@ -214,10 +222,10 @@ export default function HomePage() {
                     />
                   </div>
                   <h2 className="mt-4 text-2xl font-black tracking-wider text-white group-hover:text-amber-400 transition-colors">
-                    VR ASSOCIATES
+                    {cmsData.company.name}
                   </h2>
                   <p className="text-xs uppercase tracking-widest text-amber-400 font-bold mt-1">
-                    Labour Law &amp; Compliance Consultancy
+                    {cmsData.company.category}
                   </p>
                   <span className="text-[11px] text-slate-400 mt-2 bg-slate-800/80 px-3 py-0.5 rounded-full border border-slate-700 group-hover:text-amber-400 group-hover:border-amber-400/50 transition-all flex items-center gap-1">
                     🔍 Click emblem to enlarge
@@ -232,22 +240,16 @@ export default function HomePage() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <a href="#epfo" className="p-3 bg-[#1E293B] hover:bg-[#334155] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
-                      <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                      <span className="text-slate-200 font-medium">EPFO &amp; ESIC</span>
-                    </a>
-                    <a href="#payroll-hr" className="p-3 bg-[#1E293B] hover:bg-[#334155] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
-                      <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                      <span className="text-slate-200 font-medium">Payroll &amp; HR</span>
-                    </a>
-                    <a href="#labour-law" className="p-3 bg-[#1E293B] hover:bg-[#334155] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
-                      <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                      <span className="text-slate-200 font-medium">Labour Law</span>
-                    </a>
-                    <a href="#gst" className="p-3 bg-[#1E293B] hover:bg-[#334155] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all">
-                      <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                      <span className="text-slate-200 font-medium">GST &amp; Licences</span>
-                    </a>
+                    {cmsData.services.slice(0, 4).map((srv) => (
+                      <a
+                        key={srv.id}
+                        href={`#${srv.id}`}
+                        className="p-3 bg-[#1E293B] hover:bg-[#334155] rounded-xl border border-slate-700/70 hover:border-amber-400 flex items-center gap-2 transition-all"
+                      >
+                        <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span className="text-slate-200 font-medium truncate">{srv.title}</span>
+                      </a>
+                    ))}
                   </div>
                 </div>
 
@@ -271,13 +273,13 @@ export default function HomePage() {
       </section>
 
       {/* ======================================================== */}
-      {/* 2. ABOUT VR ASSOCIATES SECTION (PREVIOUS CLEAN WHITE) */}
+      {/* 2. ABOUT VR ASSOCIATES SECTION */}
       {/* ======================================================== */}
       <section id="about" className="py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-            {/* Visual Column: Complete uncropped showcase image with natural aspect ratio */}
+            {/* Visual Column */}
             <div className="lg:col-span-6">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-200 hover:border-amber-400 bg-[#061D43] group transition-all duration-300 p-2 sm:p-3">
                 <div className="relative w-full rounded-2xl overflow-hidden bg-slate-950">
@@ -295,7 +297,7 @@ export default function HomePage() {
                     Digital Compliance Hub
                   </span>
                   <h3 className="text-base sm:text-lg font-black text-white leading-snug">
-                    Complete Business Compliance &amp; Registration Services Under One Roof
+                    {cmsData.company.headline}
                   </h3>
                 </div>
               </div>
@@ -303,23 +305,23 @@ export default function HomePage() {
 
             {/* Content Column */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-blue-900 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200">
-                <Award className="w-3.5 h-3.5 text-amber-500" />
-                <span>About VR Associates</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-bold uppercase tracking-wider">
+                <FileText className="w-3.5 h-3.5 text-blue-800" />
+                <span>About {cmsData.company.name}</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
                 Your Trusted Partner in Business Compliance
               </h2>
 
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-                <strong>VR ASSOCIATES</strong> operates as a specialized consultancy focused on Labour Laws, Statutory Registrations, Social Security compliance, and Corporate Licencing. We provide enterprises with structured compliance workflows to remain aligned with statutory mandates seamlessly.
+              <p className="text-slate-600 text-base leading-relaxed">
+                <strong>{cmsData.company.name}</strong> operates as a specialized consultancy focused on Labour Laws, Statutory Registrations, Social Security compliance, and Corporate Licencing. We provide enterprises with structured compliance workflows to remain aligned with statutory mandates seamlessly.
               </p>
 
-              <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center text-blue-900 shrink-0 mt-0.5 font-bold text-sm">
-                    ✓
+              <div className="space-y-3 pt-2">
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <div className="p-1 rounded-lg bg-blue-100 text-blue-900 mt-0.5">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="font-bold text-slate-900 text-sm">End-to-End Compliance Accountability</h4>
@@ -329,9 +331,9 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center text-blue-900 shrink-0 mt-0.5 font-bold text-sm">
-                    ✓
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <div className="p-1 rounded-lg bg-blue-100 text-blue-900 mt-0.5">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="font-bold text-slate-900 text-sm">Pan-India Regulatory Reach</h4>
@@ -341,9 +343,9 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center text-blue-900 shrink-0 mt-0.5 font-bold text-sm">
-                    ✓
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <div className="p-1 rounded-lg bg-blue-100 text-blue-900 mt-0.5">
+                    <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="font-bold text-slate-900 text-sm">Direct Consultant Access</h4>
@@ -362,11 +364,11 @@ export default function HomePage() {
                   Contact Our Advisors
                 </a>
                 <a
-                  href={`tel:${COMPANY_DETAILS.phones[0].raw}`}
+                  href={`tel:${primaryPhone.raw}`}
                   className="text-slate-700 hover:text-blue-900 font-semibold text-sm flex items-center gap-2"
                 >
                   <Phone className="w-4 h-4 text-amber-500" />
-                  <span>Call {COMPANY_DETAILS.phones[0].display}</span>
+                  <span>Call {primaryPhone.display}</span>
                 </a>
               </div>
 
@@ -377,7 +379,7 @@ export default function HomePage() {
       </section>
 
       {/* ======================================================== */}
-      {/* 3. ALL 8 SERVICES SHOWCASE (PREVIOUS CLEAN LIGHT CARDS) */}
+      {/* 3. DYNAMIC SERVICES SHOWCASE */}
       {/* ======================================================== */}
       <section id="services" className="py-24 bg-[#F5F7FA] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -394,9 +396,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Service Cards Grid (8 Core Services with animated shimmer light & hover glow) */}
+          {/* Dynamic Service Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SERVICES.map((s) => (
+            {cmsData.services.map((s) => (
               <div
                 key={s.id}
                 id={s.id}
@@ -474,7 +476,7 @@ export default function HomePage() {
               </p>
             </div>
             <a
-              href={`https://wa.me/${COMPANY_DETAILS.phones[0].whatsapp}?text=Hello%20VR%20Associates,%20I%20need%20assistance%20with%20custom%20compliance.`}
+              href={`https://wa.me/${primaryPhone.whatsapp}?text=Hello%20VR%20Associates,%20I%20need%20assistance%20with%20custom%20compliance.`}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-7 py-4 rounded-xl text-sm flex items-center gap-2.5 shrink-0 shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5 transition-all z-10"
@@ -488,7 +490,7 @@ export default function HomePage() {
       </section>
 
       {/* ======================================================== */}
-      {/* 4. WHY CHOOSE VR ASSOCIATES SECTION (PREVIOUS CLEAN WHITE) */}
+      {/* 4. WHY CHOOSE VR ASSOCIATES SECTION (DYNAMIC CAROUSEL) */}
       {/* ======================================================== */}
       <section id="why-us" className="py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -498,21 +500,21 @@ export default function HomePage() {
               Value Proposition
             </span>
             <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
-              Why Choose VR Associates?
+              Why Choose {cmsData.company.name}?
             </h2>
             <p className="text-slate-600 text-base sm:text-lg">
               Reliable, dependable advisory tailored to protect your enterprise from compliance pitfalls.
             </p>
           </div>
 
-          {/* Auto-scrolling interactive carousel */}
-          <WhyChooseCarousel items={WHY_CHOOSE_US} />
+          {/* Auto-scrolling interactive carousel with dynamic items */}
+          <WhyChooseCarousel items={cmsData.whyChooseUs} />
 
         </div>
       </section>
 
       {/* ======================================================== */}
-      {/* 5. WORK PROCESS (CLEAN WHITE BACKGROUND WITH HIGH CONTRAST CARDS) */}
+      {/* 5. WORK PROCESS (DYNAMIC STEPS) */}
       {/* ======================================================== */}
       <section id="process" className="py-24 bg-white text-slate-800 relative overflow-hidden border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -536,19 +538,18 @@ export default function HomePage() {
             <div className="hidden lg:block absolute top-[52px] left-[5%] right-[5%] h-1 bg-gradient-to-r from-amber-400/20 via-amber-400/60 to-amber-400/20 z-0" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
-              {WORK_PROCESS.map((proc, index) => (
+              {cmsData.workProcess.map((proc, index) => (
                 <div
-                  key={proc.step}
+                  key={proc.step || index}
                   className="bg-[#F8FAFC] hover:bg-[#061D43] rounded-3xl p-7 border-2 border-slate-200 hover:border-amber-400 shadow-md hover:shadow-2xl hover:shadow-amber-400/25 hover:-translate-y-3 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
                 >
-                  {/* Subtle hover shimmer */}
                   <div className="card-shimmer" />
 
                   {/* Top Step Pill Badge */}
                   <div>
                     <div className="flex items-center justify-between mb-6">
                       <div className="w-13 h-13 rounded-2xl bg-white group-hover:bg-amber-400 border border-slate-200 group-hover:border-amber-300 flex items-center justify-center text-xl font-black text-[#061D43] group-hover:text-slate-950 transition-all duration-300 shadow-sm group-hover:scale-110 group-hover:rotate-6">
-                        {proc.step}
+                        {proc.step || `0${index + 1}`}
                       </div>
                       <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 group-hover:text-amber-300 bg-white group-hover:bg-slate-900 px-2.5 py-1 rounded-full border border-slate-200 group-hover:border-slate-700 transition-colors shadow-xs">
                         Phase {index + 1}
@@ -568,7 +569,7 @@ export default function HomePage() {
                   <div className="pt-6 mt-6 border-t border-slate-200 group-hover:border-slate-700 flex items-center justify-between text-[11px] text-slate-500 group-hover:text-slate-200 transition-colors">
                     <span className="flex items-center gap-1.5 font-bold">
                       <Clock className="w-3.5 h-3.5 text-amber-500 group-hover:text-amber-400" />
-                      <span>Stage 0{index + 1} of 05</span>
+                      <span>Stage 0{index + 1} of 0{cmsData.workProcess.length}</span>
                     </span>
                     <span className="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-amber-400 transition-colors" />
                   </div>
@@ -579,44 +580,50 @@ export default function HomePage() {
 
           {/* Bottom Process CTA Banner */}
           <div className="mt-16 text-center">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 bg-[#061D43] hover:bg-[#0D3970] text-white font-extrabold px-8 py-4 rounded-xl text-sm shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-200"
-            >
-              <ShieldCheck className="w-5 h-5 text-amber-400" />
-              <span>Initiate Phase 1: Free Discovery Consultation</span>
-            </a>
+            <div className="inline-flex flex-col sm:flex-row items-center gap-4 bg-slate-100 p-2 sm:pr-8 rounded-full border border-slate-200">
+              <span className="bg-[#061D43] text-amber-400 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider">
+                Fast Turnaround
+              </span>
+              <span className="text-xs sm:text-sm font-semibold text-slate-700">
+                Most statutory registrations completed within standard government SLA timelines.
+              </span>
+              <a
+                href="#contact"
+                className="text-xs font-extrabold text-blue-900 hover:text-blue-700 flex items-center gap-1 underline underline-offset-4"
+              >
+                <span>Consult Our Advisors</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
 
         </div>
       </section>
 
       {/* ======================================================== */}
-      {/* 6. CONTACT & FREE CONSULTATION SECTION (PREVIOUS CLEAN LIGHT) */}
+      {/* 6. CONTACT & LEAD INQUIRY FORM */}
       {/* ======================================================== */}
-      <section id="contact" className="py-24 bg-white">
+      <section id="contact" className="py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
 
-            {/* Contact Details Column */}
-            <div className="lg:col-span-5 space-y-8">
-              <div>
-                <span className="text-xs font-bold tracking-widest text-slate-800 uppercase bg-amber-400/20 px-3 py-1 rounded-full border border-amber-400/30">
-                  Direct Consultation
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">
-                  Get Free Consultation For Your Business
-                </h2>
-                <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-                  Have questions about EPFO/ESIC applicability, GST filing, labour laws, or licensing? Reach out directly to our advisory desk.
-                </p>
+            {/* Left Contact Details */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-bold uppercase tracking-wider">
+                <Phone className="w-3.5 h-3.5 text-blue-800" />
+                <span>Get In Touch</span>
               </div>
 
-              {/* Direct Touchpoints */}
-              <div className="space-y-4">
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                Ready to Streamline Your Business Compliance?
+              </h2>
 
-                {/* Phone Call Card */}
+              <p className="text-slate-600 text-base leading-relaxed">
+                Connect with our advisory desk today. Whether you need an urgent PF/ESIC code, monthly payroll management, or complete labour law advisory, our team is at your service.
+              </p>
+
+              <div className="space-y-4 pt-2">
+                {/* Direct Call Card */}
                 <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-900 shrink-0">
                     <Phone className="w-5 h-5 text-blue-900" />
@@ -626,16 +633,16 @@ export default function HomePage() {
                     <p className="text-xs text-slate-500 mb-2">Speak with a compliance consultant</p>
                     <div className="space-y-1">
                       <a
-                        href={`tel:${COMPANY_DETAILS.phones[0].raw}`}
+                        href={`tel:${primaryPhone.raw}`}
                         className="block text-blue-900 hover:text-blue-700 font-bold text-sm"
                       >
-                        {COMPANY_DETAILS.phones[0].display}
+                        {primaryPhone.display}
                       </a>
                       <a
-                        href={`tel:${COMPANY_DETAILS.phones[1].raw}`}
+                        href={`tel:${secondaryPhone.raw}`}
                         className="block text-blue-900 hover:text-blue-700 font-bold text-sm"
                       >
-                        {COMPANY_DETAILS.phones[1].display}
+                        {secondaryPhone.display}
                       </a>
                     </div>
                   </div>
@@ -650,7 +657,7 @@ export default function HomePage() {
                     <h4 className="font-bold text-slate-900 text-sm">WhatsApp Business Support</h4>
                     <p className="text-xs text-slate-600 mb-2">Instant messaging for quick questions &amp; document queries</p>
                     <a
-                      href={`https://wa.me/${COMPANY_DETAILS.phones[0].whatsapp}?text=Hello%20VR%20Associates,%20I%20would%20like%20to%20consult%20regarding%20business%20compliance.`}
+                      href={`https://wa.me/${primaryPhone.whatsapp}?text=Hello%20VR%20Associates,%20I%20would%20like%20to%20consult%20regarding%20business%20compliance.`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-white px-3 py-1.5 rounded-lg border border-emerald-300 shadow-sm"
@@ -670,10 +677,10 @@ export default function HomePage() {
                     <h4 className="font-bold text-slate-900 text-sm">Official Email</h4>
                     <p className="text-xs text-slate-500 mb-1">For formal queries and proposals</p>
                     <a
-                      href={`mailto:${COMPANY_DETAILS.email}`}
+                      href={`mailto:${cmsData.company.email}`}
                       className="text-blue-900 hover:text-blue-700 font-bold text-sm break-all"
                     >
-                      {COMPANY_DETAILS.email}
+                      {cmsData.company.email}
                     </a>
                   </div>
                 </div>
@@ -719,7 +726,7 @@ export default function HomePage() {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g. Ramesh Kumar"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#061D43] text-sm bg-white text-slate-900"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                         />
                       </div>
 
@@ -732,8 +739,8 @@ export default function HomePage() {
                           required
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          placeholder="10-digit mobile number"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#061D43] text-sm bg-white text-slate-900"
+                          placeholder="e.g. 9876543210"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                         />
                       </div>
                     </div>
@@ -747,54 +754,54 @@ export default function HomePage() {
                           type="email"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="name@company.com"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#061D43] text-sm bg-white text-slate-900"
+                          placeholder="e.g. info@business.com"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                          Service of Interest
+                          Service Required
                         </label>
                         <select
                           value={formData.service}
                           onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#061D43] text-sm bg-white text-slate-900"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
                         >
-                          {SERVICES.map((s) => (
+                          {cmsData.services.map((s) => (
                             <option key={s.id} value={s.title}>
                               {s.title}
                             </option>
                           ))}
-                          <option value="General Consultation">General Consultation / Multi-Service</option>
                         </select>
                       </div>
                     </div>
 
                     <div>
                       <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                        How can we help you?
+                        Brief Requirements / Message
                       </label>
                       <textarea
-                        rows={3}
+                        rows={4}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        placeholder="Briefly describe your business entity type, number of staff, or specific compliance questions..."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#061D43] text-sm bg-white text-slate-900"
-                      ></textarea>
+                        placeholder="Please describe your business requirements or any pending compliance notices..."
+                        className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+                      />
                     </div>
-
-                    <p className="text-[11px] text-slate-500">
-                      * We respect your privacy. Your information is strictly used for this compliance consultation.
-                    </p>
 
                     <button
                       type="submit"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1E293B] hover:bg-[#334155] text-white font-bold px-8 py-3.5 rounded-xl text-sm transition-all shadow-md hover:shadow-lg"
+                      disabled={isSubmitting}
+                      className="w-full py-4 bg-amber-400 hover:bg-amber-500 text-[#04122B] font-extrabold rounded-xl text-base shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
-                      <Send className="w-4 h-4 text-amber-400" />
-                      <span>Submit Consultation Request</span>
+                      <Send className="w-5 h-5 text-[#04122B]" />
+                      <span>{isSubmitting ? "Submitting Inquiry..." : "Submit Consultation Request"}</span>
                     </button>
+
+                    <p className="text-[11px] text-slate-500 text-center pt-1">
+                      🔒 Your commercial information remains private and confidential. No promotional spam.
+                    </p>
                   </form>
                 )}
 
@@ -802,41 +809,55 @@ export default function HomePage() {
             </div>
 
           </div>
-
         </div>
       </section>
 
-      {/* Modal for full logo preview when clicked */}
+      {/* ======================================================== */}
+      {/* LOGO ENLARGEMENT MODAL LIGHTBOX */}
+      {/* ======================================================== */}
       {logoModalOpen && (
         <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setLogoModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer"
         >
           <div
+            className="relative max-w-lg w-full bg-[#061D43] rounded-3xl border-2 border-amber-400 p-8 text-center text-white shadow-2xl animate-in fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#0F172A] border-2 border-amber-400 p-6 rounded-3xl max-w-sm w-full text-center relative shadow-2xl"
           >
             <button
               onClick={() => setLogoModalOpen(false)}
-              className="absolute top-3 right-3 text-slate-400 hover:text-white bg-slate-800 rounded-full w-8 h-8 flex items-center justify-center font-bold"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 flex items-center justify-center text-sm font-bold"
             >
               ✕
             </button>
-            <div className="relative w-48 h-48 mx-auto rounded-full overflow-hidden border-4 border-amber-400 shadow-xl bg-black">
+
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto rounded-full overflow-hidden border-4 border-amber-400 shadow-2xl bg-black">
               <Image
                 src="/assets/logo.jpg"
-                alt="VR Associates Logo Full"
+                alt="VR Associates Logo"
                 fill
                 className="object-cover"
               />
             </div>
-            <h3 className="text-xl font-black text-white mt-4">VR ASSOCIATES</h3>
-            <p className="text-xs text-amber-400 font-bold uppercase mt-1">
-              Labour Law &amp; Compliance Consultancy
+
+            <h3 className="text-2xl font-black mt-6 tracking-wider text-white">
+              {cmsData.company.name}
+            </h3>
+            <p className="text-sm font-bold text-amber-400 mt-1 uppercase tracking-widest">
+              {cmsData.company.category}
             </p>
-            <p className="text-xs text-slate-300 mt-3">
-              Metallic silver VR monogram emblem
+            <p className="text-xs text-slate-300 mt-3 max-w-sm mx-auto">
+              Official Registered Emblem for VR ASSOCIATES Labour Law &amp; Compliance Consultancy.
             </p>
+
+            <div className="mt-6 flex justify-center gap-3">
+              <button
+                onClick={() => setLogoModalOpen(false)}
+                className="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#04122B] font-extrabold text-xs"
+              >
+                Close Preview
+              </button>
+            </div>
           </div>
         </div>
       )}
