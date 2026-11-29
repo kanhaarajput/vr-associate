@@ -134,9 +134,25 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* ======================================================== */}
-      {/* 1. HERO SECTION WITH ANIMATED FLOATING BUBBLES */}
+      {/* 1. HERO SECTION WITH CINEMATIC BACKGROUND VIDEO */}
       {/* ======================================================== */}
-      <section className="relative bg-[#061D43] text-white pt-16 pb-24 lg:pt-20 lg:pb-32 border-b border-slate-800 overflow-hidden">
+      <section className="relative text-white pt-16 pb-24 lg:pt-20 lg:pb-32 border-b border-slate-800 overflow-hidden">
+        {/* Background Cinematic Video - Clear & High Visibility */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover object-center opacity-85"
+          >
+            <source src="/assets/hero-bg.mp4" type="video/mp4" />
+          </video>
+          {/* Subtle vignette so video colors shine through with clear text contrast */}
+          <div className="absolute inset-0 bg-black/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#061D43]/70 via-transparent to-black/25" />
+        </div>
+
         {/* Animated Floating Bubbles */}
         <FloatingBubbles />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -151,20 +167,20 @@ export default function HomePage() {
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-white">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
                 {hero.titlePart1 || "Compliance Made Simple."}{" "}
-                <span className="text-amber-400">
+                <span className="text-amber-400 drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
                   {hero.titleHighlight || "Business Made Stronger."}
                 </span>
               </h1>
 
               {/* Supporting Copy */}
-              <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              <p className="text-base sm:text-lg text-slate-100 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
                 {hero.subtitle || cmsData.company.subheadline}
               </p>
 
               {/* Key Highlights bullet points */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs sm:text-sm text-slate-200 font-medium">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs sm:text-sm text-slate-100 font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
                 {(hero.points && hero.points.length > 0 ? hero.points : DEFAULT_HERO.points).map((pt, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
