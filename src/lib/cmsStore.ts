@@ -36,38 +36,56 @@ export async function fetchCMSData(): Promise<CMSData> {
         createdAt: l.created_at || l.createdAt || new Date().toISOString(),
       }));
 
-      // Extract hero
-      const heroData: CMSHero = dbData.hero && typeof dbData.hero === "object"
+      // In Supabase, the cms_content table has columns:
+      // company_name, category, tagline, headline, subheadline, phones, email, disclaimer, services, why_choose, process_steps, updated_at.
+      // We safely package hero, footer, and socials into a structured JSON string in `disclaimer` (or read direct columns if present).
+      let parsedExtra: any = {};
+      if (dbData.disclaimer && typeof dbData.disclaimer === "string" && dbData.disclaimer.startsWith("{")) {
+        try {
+          parsedExtra = JSON.parse(dbData.disclaimer);
+        } catch {
+          parsedExtra = {};
+        }
+      }
+
+      const rawHero = dbData.hero || parsedExtra.hero || local.company.hero;
+      const heroData: CMSHero = rawHero && typeof rawHero === "object"
         ? {
-            badge: dbData.hero.badge || DEFAULT_HERO.badge,
-            titlePart1: dbData.hero.titlePart1 || DEFAULT_HERO.titlePart1,
-            titleHighlight: dbData.hero.titleHighlight || DEFAULT_HERO.titleHighlight,
-            subtitle: dbData.hero.subtitle || DEFAULT_HERO.subtitle,
-            points: Array.isArray(dbData.hero.points) && dbData.hero.points.length > 0
-              ? dbData.hero.points
+            badge: rawHero.badge || DEFAULT_HERO.badge,
+            titlePart1: rawHero.titlePart1 || DEFAULT_HERO.titlePart1,
+            titleHighlight: rawHero.titleHighlight || DEFAULT_HERO.titleHighlight,
+            subtitle: rawHero.subtitle || DEFAULT_HERO.subtitle,
+            points: Array.isArray(rawHero.points) && rawHero.points.length > 0
+              ? rawHero.points
               : DEFAULT_HERO.points,
-            ctaPrimaryText: dbData.hero.ctaPrimaryText || DEFAULT_HERO.ctaPrimaryText,
-            ctaSecondaryText: dbData.hero.ctaSecondaryText || DEFAULT_HERO.ctaSecondaryText,
+            ctaPrimaryText: rawHero.ctaPrimaryText || DEFAULT_HERO.ctaPrimaryText,
+            ctaSecondaryText: rawHero.ctaSecondaryText || DEFAULT_HERO.ctaSecondaryText,
           }
-        : local.company.hero || DEFAULT_HERO;
+        : DEFAULT_HERO;
 
-      // Extract footer
-      const footerData: CMSFooter = dbData.footer && typeof dbData.footer === "object"
+      const rawFooter = dbData.footer || parsedExtra.footer || local.company.footer;
+      const footerData: CMSFooter = rawFooter && typeof rawFooter === "object"
         ? {
-            tagline: dbData.footer.tagline || DEFAULT_FOOTER.tagline,
-            badgeText: dbData.footer.badgeText || DEFAULT_FOOTER.badgeText,
-            copyrightText: dbData.footer.copyrightText || DEFAULT_FOOTER.copyrightText,
-            disclaimer: dbData.footer.disclaimer || DEFAULT_FOOTER.disclaimer,
+            tagline: rawFooter.tagline || DEFAULT_FOOTER.tagline,
+            badgeText: rawFooter.badgeText || DEFAULT_FOOTER.badgeText,
+            copyrightText: rawFooter.copyrightText || DEFAULT_FOOTER.copyrightText,
+            disclaimer: rawFooter.disclaimer || "",
+            quickLinks: Array.isArray(rawFooter.quickLinks) && rawFooter.quickLinks.length > 0
+              ? rawFooter.quickLinks
+              : DEFAULT_FOOTER.quickLinks,
+            posterLinkText: rawFooter.posterLinkText || DEFAULT_FOOTER.posterLinkText,
+            posterLinkUrl: rawFooter.posterLinkUrl || DEFAULT_FOOTER.posterLinkUrl,
+            bottomTags: Array.isArray(rawFooter.bottomTags) ? rawFooter.bottomTags : DEFAULT_FOOTER.bottomTags,
           }
-        : local.company.footer || DEFAULT_FOOTER;
+        : DEFAULT_FOOTER;
 
-      // Extract socials
-      const socialsData: CMSSocialLinks = dbData.socials && typeof dbData.socials === "object"
+      const rawSocials = dbData.socials || parsedExtra.socials || local.company.socials;
+      const socialsData: CMSSocialLinks = rawSocials && typeof rawSocials === "object"
         ? {
-            instagram: dbData.socials.instagram || DEFAULT_SOCIALS.instagram,
-            facebook: dbData.socials.facebook || DEFAULT_SOCIALS.facebook,
+            instagram: rawSocials.instagram || DEFAULT_SOCIALS.instagram,
+            facebook: rawSocials.facebook || DEFAULT_SOCIALS.facebook,
           }
-        : local.company.socials || DEFAULT_SOCIALS;
+        : DEFAULT_SOCIALS;
 
       return {
         company: {
@@ -78,7 +96,7 @@ export async function fetchCMSData(): Promise<CMSData> {
           subheadline: dbData.subheadline || local.company.subheadline,
           phones: Array.isArray(dbData.phones) && dbData.phones.length > 0 ? dbData.phones : local.company.phones,
           email: dbData.email || local.company.email,
-          disclaimer: dbData.disclaimer || local.company.disclaimer,
+          disclaimer: parsedExtra.disclaimerText || (typeof dbData.disclaimer === "string" && !dbData.disclaimer.startsWith("{") ? dbData.disclaimer : local.company.disclaimer),
           hero: heroData,
           footer: footerData,
           socials: socialsData,
@@ -112,6 +130,15 @@ export async function persistCMSData(data: CMSData): Promise<boolean> {
   saveCMSDataLocal(data);
 
   try {
+    // Pack hero, footer, socials into structured JSON payload inside disclaimer string
+    // so it stores reliably even without creating new SQL columns in Supabase
+    const extraPayload = JSON.stringify({
+      hero: data.company.hero || DEFAULT_HERO,
+      footer: data.company.footer || DEFAULT_FOOTER,
+      socials: data.company.socials || DEFAULT_SOCIALS,
+      disclaimerText: data.company.disclaimer || "",
+    });
+
     await upsertCMSContent({
       company_name: data.company.name,
       category: data.company.category,
@@ -120,13 +147,10 @@ export async function persistCMSData(data: CMSData): Promise<boolean> {
       subheadline: data.company.subheadline,
       phones: data.company.phones,
       email: data.company.email,
-      disclaimer: data.company.disclaimer,
+      disclaimer: extraPayload,
       services: data.services,
       why_choose: data.whyChooseUs,
       process_steps: data.workProcess,
-      hero: data.company.hero || DEFAULT_HERO,
-      footer: data.company.footer || DEFAULT_FOOTER,
-      socials: data.company.socials || DEFAULT_SOCIALS,
       updated_at: new Date().toISOString(),
     });
     return true;
