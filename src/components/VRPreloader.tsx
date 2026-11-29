@@ -8,7 +8,7 @@ interface VRPreloaderProps {
 }
 
 export default function VRPreloader({ onComplete }: VRPreloaderProps) {
-  const [phase, setPhase] = useState<1 | 2 | 3 | 4 | 5>(1);
+  const [phase, setPhase] = useState<0 | 1 | 2 | 3 | 4 | 5>(0);
   const [progress, setProgress] = useState(0);
   const [hidden, setHidden] = useState(false);
   const [isExitStarted, setIsExitStarted] = useState(false);
@@ -22,24 +22,11 @@ export default function VRPreloader({ onComplete }: VRPreloaderProps) {
       setPrefersReducedMotion(mediaQuery.matches);
     }
 
-    // 2. Session verification: show on first visit of browser session
-    try {
-      const hasSeenIntro = sessionStorage.getItem("vr_intro_seen");
-      if (hasSeenIntro) {
-        setHidden(true);
-        if (onComplete) onComplete();
-        return;
-      }
-    } catch {
-      // Ignore sessionStorage access errors
-    }
-
-    // 3. Mark body non-scrollable during preloader
+    // 2. Prevent page scroll during preloader
     document.body.style.overflow = "hidden";
 
-    // 4. Genuine Resource & Asset Tracking
+    // 3. Genuine Resource & Asset Tracking
     let loadedWeight = 0;
-    const totalWeights = 100;
 
     const updateProgress = (target: number) => {
       setProgress((prev) => {
@@ -81,7 +68,12 @@ export default function VRPreloader({ onComplete }: VRPreloaderProps) {
       updateProgress(loadedWeight);
     }
 
-    // 5. Cinematic Step Progression
+    // 4. Cinematic Step Progression
+    // Start initial formation immediately on next tick for CSS animation trigger
+    const t0 = setTimeout(() => {
+      setPhase(1);
+    }, 50);
+
     // Phase 1 -> Phase 2 (Golden ring sweep)
     const t1 = setTimeout(() => {
       setPhase(2);
@@ -95,22 +87,21 @@ export default function VRPreloader({ onComplete }: VRPreloaderProps) {
     // Phase 3 -> Phase 4 (Loading indicator bar)
     const t3 = setTimeout(() => {
       setPhase(4);
-    }, 1450);
+    }, 1400);
 
-    // Continuous progress updater guaranteeing 100% when ready
+    // Continuous progress updater guaranteeing smooth 0-100%
     progressIntervalRef.current = setInterval(() => {
       setProgress((cur) => {
         if (cur >= 100) {
           if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
           return 100;
         }
-        // Smooth interpolation towards ready
-        const increment = cur < 85 ? Math.floor(Math.random() * 8) + 4 : 5;
+        const increment = cur < 80 ? Math.floor(Math.random() * 8) + 5 : 6;
         return Math.min(cur + increment, 100);
       });
     }, 60);
 
-    // Maximum safe finish timeout (approx 1.8s - 2.1s)
+    // Maximum safe finish timeout (1.9s)
     const finishTimeout = setTimeout(() => {
       setProgress(100);
       setPhase(5);
@@ -118,16 +109,14 @@ export default function VRPreloader({ onComplete }: VRPreloaderProps) {
 
       // Trigger homepage reveal & cleanup
       setTimeout(() => {
-        try {
-          sessionStorage.setItem("vr_intro_seen", "true");
-        } catch {}
         document.body.style.overflow = "";
         setHidden(true);
         if (onComplete) onComplete();
       }, 700);
-    }, 2000);
+    }, 1900);
 
     return () => {
+      clearTimeout(t0);
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
