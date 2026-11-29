@@ -255,12 +255,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Legal Disclaimer Box */}
-        <div className="mt-12 pt-8 border-t border-slate-800/80 text-xs text-slate-300 space-y-4">
-          <p className="leading-relaxed bg-slate-900/60 p-4 rounded-xl border border-slate-800">
-            {footer.disclaimer}
-          </p>
-
+        {/* Bottom Bar */}
+        <div className="mt-12 pt-8 border-t border-slate-800/80 text-xs text-slate-300">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-xs">
             <p>
               &copy; {currentYear} {company.name}. {footer.copyrightText}
