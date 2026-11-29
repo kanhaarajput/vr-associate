@@ -168,14 +168,12 @@ export default function Footer() {
               ))}
               {footer.posterLinkText && (
                 <li>
-                  <a
-                    href={footer.posterLinkUrl || "/assets/services-poster.jpg"}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/services-poster"
                     className="hover:text-amber-400 transition-colors inline-flex items-center gap-1 text-amber-400/90 font-medium"
                   >
                     {footer.posterLinkText} <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                  </Link>
                 </li>
               )}
             </ul>

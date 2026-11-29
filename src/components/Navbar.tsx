@@ -133,7 +133,7 @@ export default function Navbar() {
           <Link href="/" className="hover:text-amber-400 transition-colors">
             Home
           </Link>
-          <Link href="#about" className="hover:text-amber-400 transition-colors">
+          <Link href="/about" className="hover:text-amber-400 transition-colors">
             About Us
           </Link>
           <div
@@ -142,7 +142,7 @@ export default function Navbar() {
             onMouseLeave={() => setServicesDropdown(false)}
           >
             <Link
-              href="#services"
+              href="/services"
               className="hover:text-amber-400 transition-colors flex items-center gap-1 py-2"
             >
               Services
@@ -151,10 +151,18 @@ export default function Navbar() {
 
             {servicesDropdown && (
               <div className="absolute top-full -left-10 w-72 bg-[#061D43] border border-slate-700 shadow-2xl rounded-xl py-3 px-2 grid gap-1 z-50">
+                <Link
+                  href="/services"
+                  onClick={() => setServicesDropdown(false)}
+                  className="p-2 bg-[#0D3970] rounded-lg text-xs font-bold flex items-center justify-between text-amber-400 hover:text-white transition-all mb-1"
+                >
+                  <span>View All Services</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
                 {SERVICES.map((s) => (
                   <Link
                     key={s.id}
-                    href={`#${s.id}`}
+                    href={`/services#${s.id}`}
                     onClick={() => setServicesDropdown(false)}
                     className="p-2 hover:bg-[#0D3970] rounded-lg text-xs flex items-center justify-between text-slate-200 hover:text-white transition-all"
                   >
@@ -166,26 +174,29 @@ export default function Navbar() {
             )}
           </div>
 
-          <Link href="#why-us" className="hover:text-amber-400 transition-colors">
+          <Link href="/services-poster" className="hover:text-amber-400 transition-colors">
+            Official Poster
+          </Link>
+          <Link href="/#why-us" className="hover:text-amber-400 transition-colors">
             Why Choose Us
           </Link>
-          <Link href="#process" className="hover:text-amber-400 transition-colors">
+          <Link href="/#process" className="hover:text-amber-400 transition-colors">
             Our Process
           </Link>
-          <Link href="#contact" className="hover:text-amber-400 transition-colors">
+          <Link href="/contact" className="hover:text-amber-400 transition-colors">
             Contact
           </Link>
         </nav>
 
         {/* CTA Button with yellow background, strong contrast, and hover animations */}
         <div className="hidden sm:flex items-center gap-3">
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="inline-flex items-center gap-2 bg-[#F9CB05] hover:bg-[#ffe14d] text-[#04122B] font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md hover:shadow-xl hover:shadow-amber-400/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 border border-amber-300"
           >
             <ShieldCheck className="w-4 h-4 text-[#04122B]" />
             <span>Get Free Consultation</span>
-          </a>
+          </Link>
         </div>
 
         {/* Mobile menu trigger */}
@@ -211,47 +222,42 @@ export default function Navbar() {
             Home
           </Link>
           <Link
-            href="#about"
+            href="/about"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-base font-medium hover:text-amber-400"
           >
             About Us
           </Link>
           <Link
-            href="#services"
+            href="/services"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-base font-medium hover:text-amber-400"
           >
-            Services Overview
+            Services Portfolio
           </Link>
-          <div className="pl-4 space-y-2 border-l border-slate-700">
-            {SERVICES.slice(0, 4).map((s) => (
-              <Link
-                key={s.id}
-                href={`#${s.id}`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-xs text-slate-300 hover:text-amber-400"
-              >
-                • {s.title}
-              </Link>
-            ))}
-          </div>
           <Link
-            href="#why-us"
+            href="/services-poster"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-base font-medium text-amber-400 hover:text-amber-300"
+          >
+            Official Services Poster
+          </Link>
+          <Link
+            href="/#why-us"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-base font-medium hover:text-amber-400"
           >
             Why Choose Us
           </Link>
           <Link
-            href="#process"
+            href="/#process"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-base font-medium hover:text-amber-400"
           >
             Our Work Process
           </Link>
           <Link
-            href="#contact"
+            href="/contact"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-base font-medium hover:text-amber-400"
           >
@@ -259,13 +265,13 @@ export default function Navbar() {
           </Link>
 
           <div className="pt-4 border-t border-slate-800 space-y-3">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-center bg-amber-400 text-slate-950 font-bold py-2.5 rounded-lg text-sm shadow"
             >
               Get Free Consultation
-            </a>
+            </Link>
             <div className="flex gap-2">
               <a
                 href={`tel:${COMPANY_DETAILS.phones[0].raw}`}

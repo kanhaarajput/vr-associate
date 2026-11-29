@@ -82,13 +82,14 @@ export const DEFAULT_FOOTER: CMSFooter = {
   disclaimer: "",
   quickLinks: [
     { label: "Home", href: "/" },
-    { label: "About VR ASSOCIATES", href: "#about" },
-    { label: "Why Choose Us", href: "#why-us" },
-    { label: "Work Process", href: "#process" },
-    { label: "Consultation & Contact", href: "#contact" },
+    { label: "About VR ASSOCIATES", href: "/about" },
+    { label: "Services Portfolio", href: "/services" },
+    { label: "Why Choose Us", href: "/#why-us" },
+    { label: "Work Process", href: "/#process" },
+    { label: "Consultation & Contact", href: "/contact" },
   ],
   posterLinkText: "View Official Services Poster",
-  posterLinkUrl: "/assets/services-poster.jpg",
+  posterLinkUrl: "/services-poster",
   bottomTags: ["Pan-India Support", "Corporate Compliance", "Statutory Precision"],
 };
 
